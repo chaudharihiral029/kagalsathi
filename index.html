@@ -2356,7 +2356,20 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; text-align: cente
           hit = true;
           frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
           var a = document.createElement("a");
-          a.href = "https://" + m[1].toLowerCase() + (m[2] || "");
+          var host = m[1].toLowerCase();
+          var officialHost =
+            host === "onlineservices.nsdl.com" ||
+            host === "pan.utiitsl.com" ||
+            /(?:^|\.)[a-z0-9-]+\.gov\.in$/.test(host) ||
+            /(?:^|\.)[a-z0-9-]+\.nic\.in$/.test(host);
+          if (!officialHost) continue;
+          try {
+            var safeUrl = new URL("https://" + host + (m[2] || ""));
+            if (safeUrl.protocol !== "https:" || safeUrl.hostname !== host) continue;
+            a.href = safeUrl.href;
+          } catch (e) {
+            continue;
+          }
           a.target = "_blank";
           a.rel = "noopener";
           a.textContent = m[0];
