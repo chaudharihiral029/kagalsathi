@@ -1,0 +1,15 @@
+{
+  "name": "કાગળ સાથી — ગુજરાત સરકારી માર્ગદર્શિકા",
+  "short_name": "કાગળ સાથી",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#14532d",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2991/2991108.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
