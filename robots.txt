@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# [TODO] replace with your real domain
-Sitemap: https://[TODO-your-domain]/sitemap.xml
+Sitemap: https://kagalsathi.online/sitemap.xml

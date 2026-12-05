@@ -1,15 +1,18 @@
 {
-  "name": "કાગળ સાથી — ગુજરાત સરકારી માર્ગદર્શિકા",
-  "short_name": "કાગળ સાથી",
-  "start_url": "./index.html",
+  "name": "કાગળસાથી - સરકારી કાગળ, સરળ ભાષામાં",
+  "short_name": "કાગળસાથી",
+  "description": "સરકારી દસ્તાવેજ માટે કયા કાગળ જોઈએ, ક્યાં જવું અને શું ધ્યાન રાખવું તેની સરળ માર્ગદર્શિકા.",
+  "lang": "gu",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#faf7f2",
-  "theme_color": "#14532d",
+  "orientation": "portrait",
+  "background_color": "#0a7a4c",
+  "theme_color": "#155e3b",
+  "categories": ["utilities", "education"],
   "icons": [
-    {
-      "src": "https://cdn-icons-png.flaticon.com/512/2991/2991108.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
