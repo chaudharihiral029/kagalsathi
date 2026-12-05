@@ -2548,3 +2548,42 @@ footer{border-top:0}
 })();
 </script>
 </body></html>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14532d">
+<button id="voiceBtn" type="button" title="બોલીને શોધો" style="padding: 8px 14px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #14532d; background: #14532d; color: #fff; cursor: pointer; font-weight: 600;">
+  🎤 બોલીને શોધો
+</button>
+<script>
+  // 1. PWA App & Auto-Update Activate Karva Mate
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+
+  // 2. Gujarati Voice Search Mate
+  const voiceBtn = document.getElementById('voiceBtn');
+  const searchBox = document.getElementById('searchInput');
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (SpeechRecognition && voiceBtn && searchBox) {
+    const recognition = new SpeechRecognition();
+    recognition.lang = 'gu-IN';
+    recognition.interimResults = false;
+
+    voiceBtn.addEventListener('click', () => {
+      voiceBtn.textContent = '🔴 સાંભળું છું...';
+      recognition.start();
+    });
+
+    recognition.onresult = (event) => {
+      searchBox.value = event.results[0][0].transcript;
+      searchBox.dispatchEvent(new Event('input'));
+      voiceBtn.textContent = '🎤 બોલીને શોધો';
+    };
+
+    recognition.onerror = () => {
+      voiceBtn.textContent = '🎤 બોલીને શોધો';
+    };
+  } else if (voiceBtn) {
+    voiceBtn.style.display = 'none';
+  }
+</script>
