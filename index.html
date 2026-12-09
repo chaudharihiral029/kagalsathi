@@ -1,4 +1,4 @@
-<!doctype html><html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#155e3b"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="કાગળસાથી: ગુજરાતમાં 7/12, 8-અ, આવકનો દાખલો, જાતિ/NCL/EWS, રેશન કાર્ડ, આયુષ્માન કાર્ડ, જન્મ-મરણ-લગ્ન દાખલા, VCE, ખેડૂત વિભાગ અને સરકારી ભરતીની સાદી ગુજરાતીમાં માહિતી. આ સરકારી વેબસાઇટ નથી." />
+<!doctype html><html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1226" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="કાગળસાથી: ગુજરાતમાં 7/12, 8-અ, આવકનો દાખલો, જાતિ/NCL/EWS, રેશન કાર્ડ, આયુષ્માન કાર્ડ, જન્મ-મરણ-લગ્ન દાખલા, VCE, ખેડૂત વિભાગ અને સરકારી ભરતીની સાદી ગુજરાતીમાં માહિતી. આ સરકારી વેબસાઇટ નથી." />
 <meta name="keywords" content="કાગળસાથી, Kagalsathi, સરળ સેવા ગુજરાત, ગુજરાત સરકારી દાખલા, 7/12 8-અ ઉતારો, આવકનો દાખલો ગુજરાત, જાતિનો દાખલો, NCL EWS ગુજરાત, રેશન કાર્ડ ગુજરાત, આયુષ્માન કાર્ડ, જન્મ મરણ લગ્ન દાખલો e-Olakh, ગ્રામ પંચાયત VCE, AnyRoR iORA, Digital Gujarat, OJAS Maru Gujarat bharti, Saral Seva Gujarat" />
 </head><body>
 <title>કાગળસાથી</title>
@@ -2803,6 +2803,125 @@ main.wrap{padding-bottom:84px}
 @keyframes ksp{0%{box-shadow:0 0 0 0 rgba(224,49,49,.55)}100%{box-shadow:0 0 0 14px rgba(224,49,49,0)}}
 #search{padding-right:58px!important}
 .sec[data-view=vibhag]>.tiles{margin-top:4px}
+</style>
+<style id="ks-paper">
+/* ===== કાગળસાથી: ખાતાવહી (ledger) લુક =====
+   ખ્યાલ: સરકારી ઓફિસની ફાઇલ અને ચોપડો. વાદળી-કાળી શાહી, લાલ હાંસિયો, સિક્કો (stamp).
+   આ છેલ્લો CSS સ્તર છે; આખો <style id="ks-paper"> કાઢી નાખો તો જૂનો લુક પાછો આવી જશે. */
+:root{
+  --bg:#fafaf7;--surface:#ffffff;--ink:#14183a;--muted:#4d5273;
+  --line:#d9dcec;--rule:#d9dcec;--edge:#14183a;
+  --stamp:#3a2d9c;--stamp-tint:#ecebf8;--brand:#3a2d9c;--brand-ink:#ffffff;--tint:#ecebf8;
+  --margin:#c93a30;
+  --good:#1b6e43;--good-bg:#e1f1e7;--warn:#7a4300;--warn-bg:#fff1d4;--t3:#1c4f9a;--t3-bg:#e3ecfa;
+  --r:6px;--sh:none;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1226;--surface:#171a36;--ink:#eceafb;--muted:#a9aed0;
+  --line:#2a2f56;--rule:#2a2f56;--edge:#6e74b8;
+  --stamp:#b6abff;--stamp-tint:#23264d;--brand:#b6abff;--brand-ink:#15113d;--tint:#23264d;
+  --margin:#ff8b7c;
+  --good:#6fd6a4;--good-bg:#12301f;--warn:#f4b863;--warn-bg:#3a2c12;--t3:#9cc4ff;--t3-bg:#1b2c4a;
+  --sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1226;--surface:#171a36;--ink:#eceafb;--muted:#a9aed0;
+  --line:#2a2f56;--rule:#2a2f56;--edge:#6e74b8;
+  --stamp:#b6abff;--stamp-tint:#23264d;--brand:#b6abff;--brand-ink:#15113d;--tint:#23264d;
+  --margin:#ff8b7c;
+  --good:#6fd6a4;--good-bg:#12301f;--warn:#f4b863;--warn-bg:#3a2c12;--t3:#9cc4ff;--t3-bg:#1b2c4a;
+  --sh:none;color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7}
+
+/* ઉપરની પટ્ટી: પત્રક (letterhead) અને સિક્કો */
+.appbar{background:var(--bg);border-bottom:2px solid var(--edge);padding:8px 2px}
+.brand{color:var(--ink);font-size:1.15rem;gap:12px}
+.mark{width:42px;height:42px;border-radius:50%;background:transparent;color:var(--stamp);border:2px solid var(--stamp);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4.5px var(--stamp);transform:rotate(-8deg);font-size:1rem;font-weight:700;line-height:1}
+
+/* હીરો: ખાતાવહીનું પાનું, લાલ હાંસિયો અને લીટીવાળો કાગળ */
+header.top.hero{
+  background-color:var(--surface);
+  background-image:
+    linear-gradient(to right,transparent 22px,var(--margin) 22px,var(--margin) 23px,transparent 23px,transparent 26px,var(--margin) 26px,var(--margin) 27px,transparent 27px),
+    repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--rule) 31px,var(--rule) 32px);
+  color:var(--ink);border:2px solid var(--edge);border-radius:6px!important;
+  box-shadow:5px 5px 0 var(--stamp);padding:56px 16px 18px 44px!important;gap:12px}
+header.top.hero::before,header.top.hero::after{display:none}
+header.top.hero h1{color:var(--ink);font-size:1.75rem!important;line-height:1.35;font-weight:700}
+header.top.hero .lead{color:var(--muted);font-size:1rem;line-height:1.65}
+.hero-tag{align-self:flex-start;background:transparent;color:var(--margin);border:1.5px solid var(--margin);border-radius:4px;padding:1px 10px;font-size:.8rem;font-weight:700;letter-spacing:0;transform:rotate(-1.5deg)}
+#hero-search .searchbox input{border:2px solid var(--edge);border-radius:6px;min-height:56px;color:var(--ink);box-shadow:3px 3px 0 var(--edge);
+  background:var(--surface) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233a2d9c' stroke-width='2.2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>") no-repeat 15px center/22px}
+#hero-search .searchbox input::placeholder{color:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hero-search .searchbox input{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b6abff' stroke-width='2.2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>")}}
+:root[data-theme="dark"] #hero-search .searchbox input{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b6abff' stroke-width='2.2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>")}
+.ks-mic{background:var(--stamp);color:var(--brand-ink);box-shadow:none;border-radius:6px}
+.ks-lang{background:transparent;border:1.5px solid var(--edge);border-radius:6px;padding:2px}
+.ks-lang button{color:var(--ink);border-radius:4px}
+.ks-lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+details.notice.slim{background:transparent;color:var(--muted);border:1.5px dashed var(--edge);border-radius:6px}
+details.notice.slim p{color:var(--muted)}
+
+/* મથાળા: લીટી નીચે, સજાવટ વગર */
+.sec>h2.sh::before,.sec[data-view="home"]>h2::before{display:none}
+.sec[data-view="home"]>h2{font-size:1.25rem;border-bottom:2px solid var(--edge);padding-bottom:6px}
+
+/* વિભાગ: એક જ રંગ, સિક્કાની જેમ ધાર */
+.tile{background:var(--surface)!important;border:1.5px solid var(--edge)!important;border-radius:6px!important;box-shadow:3px 3px 0 var(--edge)!important;color:var(--ink)}
+.tile:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)!important}
+.tile .ti{background:var(--stamp-tint)!important;color:var(--stamp)!important;box-shadow:none!important;border-radius:6px!important}
+.tile .ti svg{stroke:var(--stamp)!important}
+.tile small{color:var(--muted)}
+
+/* ચિપ્સ */
+.segbtn{border:1.5px solid var(--edge);border-radius:4px;background:var(--surface);box-shadow:none;color:var(--ink)}
+.segbtn[aria-pressed="true"]{background:var(--stamp);color:var(--brand-ink);border-color:var(--stamp);box-shadow:none}
+
+/* દસ્તાવેજ: ચોપડાની એક લીટી, ડાબે બેવડી લાલ હાંસિયા રેખા */
+.doc{--brand:var(--stamp);--tint:var(--stamp-tint);
+  background:var(--surface);border:1px solid var(--rule)!important;border-left:3px double var(--margin)!important;border-radius:4px!important;box-shadow:none!important}
+.doc.open{border-color:var(--edge)!important;border-left:3px double var(--margin)!important;box-shadow:4px 4px 0 var(--edge)!important}
+.doc.open::before,.doc[data-id^="aadhaar"].open::before{display:none}
+.doc .doc-body::before{display:none}
+.doc-head{min-height:72px}
+.ico{border-radius:6px;background:var(--stamp-tint);color:var(--stamp)}
+.doc-name{font-size:1.1rem;font-weight:700}
+.doc-en{color:var(--muted)}
+.chev{border-color:var(--ink)}
+.tier,.tier.t1,.tier.t2,.tier.t3,.mandpill,.optpill{background:transparent;border:1.5px solid currentColor;border-radius:4px;font-weight:700}
+.tag{border-radius:4px}
+.ks-grp::after{background:var(--edge);height:1.5px;opacity:.5}
+.ks-more{border-radius:6px;box-shadow:none;border:2px dashed var(--edge);color:var(--stamp);background:var(--surface)}
+
+/* બીજા કાર્ડ અને ફોર્મ: એક જ નિયમ */
+.card,.dcard,.faq,.hrow{background:var(--surface);border:1px solid var(--rule)!important;border-left:3px double var(--margin)!important;border-radius:4px!important;box-shadow:none!important}
+.office,.numrow,.fact{background:var(--surface);border:1px solid var(--rule)!important;border-radius:4px!important;box-shadow:none!important}
+.dcard.mine{border-color:var(--edge)!important;box-shadow:3px 3px 0 var(--edge)!important}
+.where,.check,.result,.miss,.rulebox,.nextcard,.preview,.opt,.fbl li,.checks label{border-radius:4px}
+.office select,.field input,.field select,.field textarea,.check input{border:1.5px solid var(--edge);border-radius:4px;background:var(--surface)}
+.habits li{border-radius:4px;box-shadow:none;background:var(--surface);border-left:3px double var(--margin)}
+.rulebox{border:1.5px dashed var(--warn)}
+
+/* બટન: શાહીનો રંગ, દબાવતાં સહેજ નીચે બેસે */
+.btn,.mini-btn{border-radius:6px}
+.btn:not(.ghost):not(.wa),.vbox .btn:not(.ghost){background:var(--stamp);color:var(--brand-ink);box-shadow:3px 3px 0 var(--edge)}
+.btn:not(.ghost):not(.wa):active,.vbox .btn:not(.ghost):active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--edge)}
+.vbox>.btn.ghost[data-back]{border-radius:6px;box-shadow:none;background:var(--surface);color:var(--ink)}
+
+/* બીજા પાનાના મથાળા */
+.sec[data-view]:not([data-view="home"])>h2:first-child,.sec[data-view]:not([data-view="home"])>.vbox>h2:first-of-type{background:none;color:var(--ink);padding:0 0 8px;border-radius:0;box-shadow:none;border-bottom:2px solid var(--edge);font-size:1.5rem;overflow:visible}
+.sec[data-view]:not([data-view="home"])>h2:first-child::after,.sec[data-view]:not([data-view="home"])>.vbox>h2:first-of-type::after{display:none}
+.card.sch,details.card.sch{border-left:3px double var(--margin)!important}
+
+/* નીચેનું મેનુ: આખી પહોળાઈ, ઉપર શાહીની લીટી */
+.tabbar{left:0!important;right:0!important;bottom:0!important;border-radius:0!important;border:0!important;border-top:2px solid var(--edge)!important;box-shadow:none!important;background:var(--surface);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!important}
+.tab{border-radius:6px!important;color:var(--muted)}
+.tab[aria-current="page"]{background:var(--stamp);color:var(--brand-ink);box-shadow:none}
+.otag,.otag.o2{background:transparent;border:1.5px solid currentColor;border-radius:4px}
+.vrow{background:var(--surface);border:1px solid var(--rule);border-left:3px double var(--margin);border-radius:4px}
+.onote{border-radius:4px}
+@media (prefers-reduced-motion:reduce){.tile:active,.btn:active{transform:none}}
 </style>
 <script id="ks-final-js">
 (function(){
