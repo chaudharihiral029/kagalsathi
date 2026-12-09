@@ -2946,7 +2946,15 @@ footer,footer p,details.notice.slim summary,details.notice.slim p{font-size:.9re
 header.top.hero{padding-top:66px!important}
 a.num{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 .ks-mic:focus-visible,.ks-lang button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.tile:active,.btn:active{transform:none}}
+/* પાછા બટન: ઉપરની પટ્ટીમાં, હોમ સિવાયના દરેક પાનાં પર */
+.appbar{display:flex;align-items:center;gap:10px}
+.appbar .brand{margin:0}
+.ks-back{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 14px 0 8px;border:1.5px solid var(--edge);border-radius:6px;background:var(--surface);color:var(--ink);font-weight:800;font-size:1rem;line-height:1;box-shadow:2px 2px 0 var(--edge);-webkit-tap-highlight-color:transparent}
+.ks-back[hidden]{display:none}
+.ks-back:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--edge)}
+.ks-back:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.vbox>[data-back]{display:none!important}
+@media (prefers-reduced-motion:reduce){.tile:active,.btn:active,.ks-back:active{transform:none}}
 </style>
 <script id="ks-final-js">
 (function(){
@@ -2990,6 +2998,60 @@ function go(){
   });
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(go,50)});else setTimeout(go,50);
+})();
+</script>
+<script id="ks-back">
+(function(){
+  var bar=document.querySelector(".appbar");if(!bar)return;
+  // પાછા જવાની જગ્યા, જો એપમાં પાછળ કશું ન હોય (સીધી લિંકથી આવ્યા હોય)
+  var PARENT={vidyarthi:"vibhag",mahila:"vibhag",bharti:"vibhag",farmer:"vibhag",calendar:"vibhag",faq:"vibhag",feedback:"more",about:"more",contact:"more",vibhag:"home",forms:"home",services:"home",more:"home"};
+  var btn=document.createElement("button");
+  btn.type="button";btn.className="ks-back";btn.hidden=true;
+  btn.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span>';
+  bar.insertBefore(btn,bar.firstChild);
+  function view(){var e=document.querySelector("[data-view]:not([hidden])");return e?e.getAttribute("data-view"):"home"}
+  function label(){var h=document.documentElement.lang==="hi";btn.lastChild.textContent=h?"वापस":"પાછા";btn.setAttribute("aria-label",h?"पिछले पेज पर वापस जाएँ":"પાછલા પાનાં પર પાછા જાઓ")}
+  // "સરકારી યોજનાઓ" અને "વીજ કનેક્શન" ટાઇલ નવું પાનું ખોલતી નથી, હોમની યાદીને ગાળે છે.
+  // એટલે ત્યાં પણ પાછા બટન જોઈએ: ગાળેલું હોમ = "home+f"
+  var filtered=false;
+  function key(){var v=view();return v==="home"&&filtered?"home+f":v}
+  function resetFilter(){
+    filtered=false;
+    var all=document.querySelector("#catchips .segbtn");
+    if(all)all.click();
+  }
+  var stack=null;
+  function sync(){btn.hidden=key()==="home";label()}
+  // પાનું ફરી ખૂલે (રિફ્રેશ, એપ ફરી ખૂલે) ત્યારે #farmer જેવી લિંક પર સ્ક્રીન ખાલી રહેતી હતી,
+  // કારણ કે એ પાનાં રાઉટર પછી બને છે. કશું દેખાતું ન હોય તો રાઉટરને ફરી ચલાવો.
+  function heal(){if(!document.querySelector("[data-view]:not([hidden])"))window.dispatchEvent(new Event("hashchange"))}
+  // શરૂઆતની ~0.7 સેકન્ડમાં પાનાં ગોઠવાય છે (હોમ પછી સાચું પાનું). એ ફેરફારોને ઇતિહાસ ગણતા નથી.
+  function start(){
+    heal();sync();
+    setTimeout(function(){heal();stack=[key()];sync()},700);
+  }
+  window.addEventListener("hashchange",function(){
+    setTimeout(function(){
+      if(!stack)return;
+      if(filtered&&view()!=="home")resetFilter();
+      var k=key();
+      if(stack.length>1&&stack[stack.length-2]===k)stack.pop();
+      else if(stack[stack.length-1]!==k){stack.push(k);if(stack.length>40)stack.shift()}
+      sync();
+    },0);
+  });
+  document.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("[data-filter]")){filtered=true;setTimeout(sync,0)}
+  },true);
+  btn.addEventListener("click",function(){
+    var k=key();
+    if(k==="home+f")resetFilter();
+    if(stack&&stack.length>1)history.back();
+    else location.hash=k==="home+f"?"vibhag":(PARENT[k]||"home");
+  });
+  try{new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(start,0)});
+  else setTimeout(start,0);
 })();
 </script>
 <script id="ks-update-bar">
