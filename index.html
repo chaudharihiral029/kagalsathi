@@ -1469,8 +1469,8 @@ footer { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
   });
 
   // App-style views: home, office, about, contact
-  var VIEWS = ["home", "calendar", "forms", "services", "more", "faq", "feedback", "about", "contact", "farmer", "mahila", "vidyarthi", "bharti", "vibhag"];
-  var TABOF = { home: "home", calendar: "vibhag", forms: "forms", services: "services", more: "more", faq: "more", feedback: "more", about: "more", contact: "more", farmer: "vibhag", mahila: "vibhag", vidyarthi: "vibhag", bharti: "vibhag", vibhag: "vibhag" };
+  var VIEWS = ["home", "calendar", "forms", "services", "more", "faq", "feedback", "about", "contact", "farmer", "mahila", "vidyarthi", "bharti", "vibhag", "fg-aadhaar", "fg-ration", "fg-income", "fg-caste"];
+  var TABOF = { home: "home", calendar: "vibhag", forms: "forms", services: "services", more: "more", faq: "more", feedback: "more", about: "more", contact: "more", farmer: "vibhag", mahila: "vibhag", vidyarthi: "vibhag", bharti: "vibhag", vibhag: "vibhag", "fg-aadhaar": "forms", "fg-ration": "forms", "fg-income": "forms", "fg-caste": "forms" };
   var ALIAS = { office: "services" };
   var tabs = document.querySelectorAll(".tab");
   function renderView(name) {
@@ -3000,11 +3000,431 @@ function go(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(go,50)});else setTimeout(go,50);
 })();
 </script>
+<style id="ks-guide">
+/* ફોર્મ ગાઇડ */
+.fg-entry h3{color:var(--ink);margin-top:0}
+.fg-list{display:grid;gap:10px;margin-top:12px}
+.fg-go{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:10px 14px;border:1.5px solid var(--edge,var(--line));border-radius:6px;background:var(--surface);color:var(--ink);font-weight:800;text-decoration:none;box-shadow:3px 3px 0 var(--edge,transparent);-webkit-tap-highlight-color:transparent}
+.fg-go:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge,transparent)}
+.fg-go:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.fg-go small{display:block;margin-top:2px;font-weight:600;font-size:.88rem;color:var(--muted)}
+.fg-go svg{flex:none}
+.fg-badge{display:inline-block;margin:0 0 12px;padding:3px 10px;border:1.5px solid currentColor;border-radius:4px;font-size:.9rem;font-weight:800;line-height:1.4}
+.fg-badge.ok{color:var(--good)}
+.fg-badge.ask{color:var(--warn)}
+.fg-note{margin:12px 0;padding:10px 12px;border:1px solid var(--rule);border-left:3px double var(--margin);border-radius:4px;background:var(--surface)}
+.fg-note p{margin:0}
+.fg-steps,.fg-rules{margin:8px 0 0;padding-left:1.4rem;display:grid;gap:8px}
+.fg-fields{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.fg-fields li{padding:10px 12px;background:var(--surface);border:1px solid var(--rule);border-left:3px double var(--margin);border-radius:4px}
+.fg-fields b{display:block;margin-bottom:2px}
+.fg-grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:560px){.fg-grid{grid-template-columns:1fr 1fr}}
+.fg-grid .field input,.fg-grid .field select{width:100%}
+.fg-up{text-transform:uppercase}
+.fg-req{margin-left:6px;color:var(--margin);font-weight:800;font-size:.88rem}
+.fg-tbl{display:grid;gap:8px;margin-top:14px}
+.fg-tbl>strong{display:block}
+.fg-tr{display:grid;gap:8px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.fg-tr input{width:100%;min-height:48px}
+.fg-th{font-weight:700;font-size:.9rem}
+.fg-total{font-weight:800;margin:4px 0 0}
+.fg-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.fg-sheet{margin-top:16px;padding:14px;background:var(--surface);color:var(--ink);border:2px solid var(--edge);border-radius:6px;box-shadow:4px 4px 0 var(--edge)}
+.fg-sheet h3{margin:0 0 4px}
+.fg-sheet table{width:100%;border-collapse:collapse;margin-top:10px}
+.fg-sheet th,.fg-sheet td{padding:6px 8px;text-align:left;vertical-align:top;border:1px solid var(--rule);overflow-wrap:break-word}
+.fg-sheet td{overflow-wrap:anywhere}
+.fg-sheet thead th{background:var(--stamp-tint)}
+.fg-sheet tbody th{width:44%;font-weight:700}
+section[data-view^="fg-"] h3{font-size:1.12rem;margin:24px 0 6px;color:var(--ink)}
+section[data-view^="fg-"] .hint{font-size:.95rem;line-height:1.55}
+section[data-view^="fg-"] .fg-sheet h3{font-size:1.05rem;margin:16px 0 4px}
+section[data-view^="fg-"] .fg-sheet h3:first-child{margin-top:0}
+.fg-sheet td.v{font-weight:800;letter-spacing:.02em}
+.fg-sheet .fg-fine{margin:10px 0 0;font-size:.9rem;color:var(--muted)}
+@media print{
+  body *{visibility:hidden!important}
+  .fg-sheet,.fg-sheet *{visibility:visible!important}
+  .fg-sheet{position:absolute;left:0;top:0;width:100%;box-shadow:none;border:0;padding:0;background:#fff;color:#000}
+  .fg-sheet th,.fg-sheet td{border-color:#000;color:#000}
+  .fg-sheet thead th{background:#eee}
+  .fg-sheet .fg-fine{color:#000}
+}
+</style>
+<script id="ks-guide-js">
+(function(){
+  var forms=document.querySelector('section[data-view="forms"]');
+  var prof0=document.getElementById("prof-form");
+  if(!forms||!forms.parentNode||!prof0||prof0.parentNode!==forms)return;
+  var host=forms.parentNode,PKEY="saral-seva-profile";
+  function hi(){return document.documentElement.lang==="hi"}
+  function T(a){return typeof a==="string"?a:(hi()?a[1]:a[0])}
+  function h(tag,p,kids){
+    var e=document.createElement(tag),k;
+    if(p)for(k in p){if(!Object.prototype.hasOwnProperty.call(p,k))continue;
+      if(k==="text")e.textContent=p[k];else e.setAttribute(k,p[k])}
+    (kids||[]).forEach(function(c){if(c!=null)e.appendChild(typeof c==="string"?document.createTextNode(c):c)});
+    return e}
+  function prof(){try{return JSON.parse(localStorage.getItem(PKEY)||"{}")||{}}catch(e){return{}}}
+  function clear(n){while(n.firstChild)n.removeChild(n.firstChild)}
+
+  var U={
+    eTitle:["ફોર્મ ગાઇડ: કયા ખાનામાં શું લખવું","फ़ॉर्म गाइड: किस खाने में क्या लिखें"],
+    eLead:["ફોર્મ ભરતાં પહેલાં ગાઇડ જુઓ, તમારી વિગતો તૈયાર કરો અને નકલ-શીટ પ્રિન્ટ કરો.","फ़ॉर्म भरने से पहले गाइड देखें, अपनी जानकारी तैयार करें और कॉपी-शीट प्रिंट करें."],
+    ok:["સત્તાવાર ફોર્મ પરથી","आधिकारिक फ़ॉर्म से"],
+    ask:["ફોર્મના ખાના કચેરીમાં ચકાસો","फ़ॉर्म के खाने कार्यालय में जाँचें"],
+    asknote:["આ ફોર્મના ખાનાની સત્તાવાર યાદી અમને સરકારી સાઇટ પર જોવા મળી નથી, એટલે ખાના પ્રમાણે સલાહ આપતા નથી. નીચે તમારી વિગતો તૈયાર રાખો, જેથી કચેરી કે કેન્દ્ર પર ફોર્મ ભરતી વખતે બધું હાથમાં હોય.","इस फ़ॉर्म के खानों की आधिकारिक सूची हमें सरकारी साइट पर नहीं मिली, इसलिए खाने के अनुसार सलाह नहीं देते. नीचे अपनी जानकारी तैयार रखें, ताकि कार्यालय या केंद्र पर फ़ॉर्म भरते समय सब हाथ में हो."],
+    docs:["કાગળોની પૂરી યાદી જુઓ","काग़ज़ों की पूरी सूची देखें"],
+    hSteps:["કામ કયા ક્રમમાં કરવું","काम किस क्रम में करें"],
+    hFields:["ફોર્મમાં ખાના પ્રમાણે શું લખવું","फ़ॉर्म में खाने के अनुसार क्या लिखें"],
+    hRules:["ભૂલ ન થાય તે માટે","गलती से बचने के लिए"],
+    hSheet:["તમારી વિગતો તૈયાર કરો","अपनी जानकारी तैयार करें"],
+    priv:["તમે અહીં લખેલી વિગતો સચવાતી નથી. પાનું રિફ્રેશ કરતાં કે બંધ કરતાં ભૂંસાઈ જશે, એટલે પ્રિન્ટ કે કોપી પહેલાં કરી લો. આધાર નંબર, OTP, બેંક ખાતું અને પાસવર્ડ અહીં ન લખો.","यहाँ लिखी जानकारी सहेजी नहीं जाती. पेज रिफ़्रेश या बंद करने पर मिट जाएगी, इसलिए प्रिंट या कॉपी पहले कर लें. आधार नंबर, OTP, बैंक खाता और पासवर्ड यहाँ न लिखें."],
+    pre:["નામ, ગામ, તાલુકો અને જિલ્લો ‘ડાઉનલોડ ફોર્મ’ ટેબની તમારી વિગતોમાંથી આવે છે.","नाम, गाँव, तालुका और जिला ‘डाउनलोड फ़ॉर्म’ टैब की आपकी जानकारी से आते हैं."],
+    latin:["આ ફોર્મ અંગ્રેજી મોટા અક્ષરો (CAPITAL) માં ભરવાનું છે, એટલે અહીં પણ અંગ્રેજીમાં લખો.","यह फ़ॉर्म अंग्रेज़ी बड़े अक्षरों (CAPITAL) में भरना है, इसलिए यहाँ भी अंग्रेज़ी में लिखें."],
+    make:["નકલ-શીટ બનાવો","कॉपी-शीट बनाएँ"],
+    print:["પ્રિન્ટ / PDF સાચવો","प्रिंट / PDF सहेजें"],
+    copy:["લખાણ કોપી કરો","लिखा हुआ कॉपी करें"],
+    copied:["કોપી થયું","कॉपी हो गया"],
+    add:["+ એક લીટી ઉમેરો","+ एक पंक्ति जोड़ें"],
+    total:["કુલ (₹ વર્ષે)","कुल (₹ सालाना)"],
+    totnote:["આ ફક્ત સરવાળો છે, આવકનો દાખલો નથી.","यह केवल जोड़ है, आय का प्रमाण नहीं."],
+    req:["ફરજિયાત","अनिवार्य"],
+    hSrc:["સ્ત્રોત (સત્તાવાર પાનાં)","स्रोत (आधिकारिक पेज)"],
+    sheetT:["કાગળસાથી નકલ-શીટ","कागज़साथी कॉपी-शीट"],
+    sheetNote:["આ સરકારી ફોર્મ નથી. સત્તાવાર ફોર્મમાં આ વિગતો જાતે લખો. આધાર નંબર ફોર્મમાં જાતે લખો.","यह सरकारी फ़ॉर्म नहीं है. आधिकारिक फ़ॉर्म में यह जानकारी खुद लिखें. आधार नंबर फ़ॉर्म में खुद लिखें."],
+    c1:["ખાનું","खाना"],c2:["લખવાની વિગત","लिखने की जानकारी"]
+  };
+
+  // બધા ફોર્મ માટે સામાન્ય સલાહ (કાગળસાથીના દસ્તાવેજ પાનાંમાંથી)
+  var RU1=["બધા કાગળોમાં નામ એકસરખું અને આધાર મુજબ લખો. જોડણી અલગ હોય તો કેન્દ્ર પર પૂછી લો.","सभी काग़ज़ों में नाम एक जैसा और आधार के अनुसार लिखें. वर्तनी अलग हो तो केंद्र पर पूछ लें."];
+  var RU2=["કાગળોની ઝેરોક્ષ કઢાવી અસલ સાથે લઈ જાઓ.","काग़ज़ों की फ़ोटोकॉपी निकलवाकर असली के साथ ले जाएँ."];
+  var RU3=["અરજી નંબરવાળી રસીદ માંગીને સાચવો અને તેના નંબરથી સ્થિતિ તપાસતા રહો.","आवेदन नंबर वाली रसीद माँगकर सँभालें और उसी नंबर से स्थिति देखते रहें."];
+  var RU4=["ફોર્મ નંબર, ફી અને સમય કચેરીમાં પૂછી લો. નિયમ બદલાતા રહે છે.","फ़ॉर्म नंबर, फ़ीस और समय कार्यालय में पूछ लें. नियम बदलते रहते हैं."];
+  var RU5=["આધાર નંબર, OTP અને બેંકની વિગતો કોઈને ન આપો.","आधार नंबर, OTP और बैंक की जानकारी किसी को न दें."];
+
+  var ADDR=[
+    {k:"name",l:["નામ (ઓળખના પુરાવા મુજબ)","नाम (पहचान प्रमाण के अनुसार)"],ph:"RAMESH KUMAR PATEL",up:1,max:60},
+    {k:"gender",l:["જેન્ડર","जेंडर"],sel:[["",["— પસંદ કરો —","— चुनें —"]],["MALE",["પુરુષ (Male)","पुरुष (Male)"]],["FEMALE",["સ્ત્રી (Female)","महिला (Female)"]],["TRANSGENDER",["ટ્રાન્સજેન્ડર (Transgender)","ट्रांसजेंडर (Transgender)"]]]},
+    {k:"dob",l:["જન્મતારીખ (DD/MM/YYYY)","जन्मतिथि (DD/MM/YYYY)"],ph:"01/01/1990",im:"numeric",max:10},
+    {k:"co",l:["C/o (વૈકલ્પિક)","C/o (वैकल्पिक)"],up:1,max:60},
+    {k:"house",l:["મકાન નં. / બિલ્ડિંગ","मकान नं. / बिल्डिंग"],up:1,max:60},
+    {k:"street",l:["શેરી / રોડ / લેન","गली / रोड / लेन"],up:1,max:60},
+    {k:"landmark",l:["લેન્ડમાર્ક","लैंडमार्क"],up:1,max:60},
+    {k:"ward",l:["વોર્ડ નં.","वार्ड नं."],up:1,max:20},
+    {k:"area",l:["વિસ્તાર / સેક્ટર","क्षेत्र / सेक्टर"],up:1,max:60},
+    {k:"village",l:["ગામ / નગર / શહેર","गाँव / नगर / शहर"],up:1,max:60},
+    {k:"po",l:["પોસ્ટ ઓફિસ","पोस्ट ऑफिस"],req:1,up:1,max:60},
+    {k:"district",l:["જિલ્લો","जिला"],up:1,max:60},
+    {k:"taluka",l:["તાલુકો (Sub-District)","तालुका (Sub-District)"],up:1,max:60},
+    {k:"state",l:["રાજ્ય","राज्य"],up:1,max:40},
+    {k:"pin",l:["PIN કોડ","पिन कोड"],req:1,im:"numeric",max:6},
+    {k:"email",l:["ઈ-મેઇલ (વૈકલ્પિક)","ई-मेल (वैकल्पिक)"],im:"email",max:80},
+    {k:"mobile",l:["મોબાઇલ નંબર","मोबाइल नंबर"],im:"tel",max:10}
+  ];
+  var APPL=[
+    {k:"name",l:["નામ (આધાર મુજબ)","नाम (आधार के अनुसार)"],prof:"name",max:60},
+    {k:"father",l:["પિતા કે પતિનું નામ","पिता या पति का नाम"],prof:"father",max:60},
+    {k:"dob",l:["જન્મતારીખ (DD/MM/YYYY)","जन्मतिथि (DD/MM/YYYY)"],im:"numeric",max:10},
+    {k:"mobile",l:["મોબાઇલ નંબર","मोबाइल नंबर"],im:"tel",max:10},
+    {k:"village",l:["ગામ / શહેર","गाँव / शहर"],prof:"village",max:60},
+    {k:"taluka",l:["તાલુકો","तालुका"],prof:"taluka",max:60},
+    {k:"district",l:["જિલ્લો","जिला"],prof:"district",max:60},
+    {k:"pin",l:["PIN કોડ","पिन कोड"],im:"numeric",max:6}
+  ];
+  var TBL={
+    ration:{title:["પરિવારના સભ્યો (આધાર મુજબ નામ)","परिवार के सदस्य (आधार के अनुसार नाम)"],rows:4,cols:[{l:["નામ","नाम"]},{l:["સંબંધ","संबंध"]},{l:["ઉંમર","उम्र"],im:"numeric",max:3}]},
+    income:{title:["પરિવારની વાર્ષિક આવકના સ્ત્રોત","परिवार की सालाना आय के स्रोत"],rows:3,cols:[{l:["સ્ત્રોત (ખેતી, મજૂરી, નોકરી…)","स्रोत (खेती, मज़दूरी, नौकरी…)"]},{l:["રકમ (₹ વર્ષે)","राशि (₹ सालाना)"],im:"numeric",max:9,sum:1}]},
+    caste:{title:["જૂના જાતિના પુરાવા","पुराने जाति प्रमाण"],rows:3,cols:[{l:["પુરાવો (કોનો, કયો)","प्रमाण (किसका, कौन सा)"]},{l:["તેમાં લખેલી જાતિ","उसमें लिखी जाति"]},{l:["સાલ","साल"],im:"numeric",max:4}]}
+  };
+
+  var G=[
+    {id:"aadhaar",doc:"aadhaar",latin:1,verified:1,fields:ADDR,
+     s:["આધાર અપડેટ ફોર્મ","आधार अपडेट फ़ॉर्म"],
+     t:["આધાર અપડેટ ફોર્મ કેવી રીતે ભરવું","आधार अपडेट फ़ॉर्म कैसे भरें"],
+     en:"Aadhaar enrolment / update form (UIDAI)",
+     intro:["આ ફોર્મ આધાર કેન્દ્ર પર નામ, સરનામું, જન્મતારીખ, મોબાઇલ, જેન્ડર કે ઈ-મેઇલ બદલવા માટે વપરાય છે. આંખ, આંગળીની છાપ અને ફોટો (બાયોમેટ્રિક) ફક્ત કેન્દ્ર પર જ બદલાય છે. સરનામું myAadhaar પર ઓનલાઇન પણ બદલી શકાય છે.","यह फ़ॉर्म आधार केंद्र पर नाम, पता, जन्मतिथि, मोबाइल, जेंडर या ई-मेल बदलने के लिए इस्तेमाल होता है. आँख, उँगली की छाप और फ़ोटो (बायोमेट्रिक) केवल केंद्र पर ही बदलते हैं. पता myAadhaar पर ऑनलाइन भी बदला जा सकता है."],
+     steps:[
+      ["નીચે તમારી વિગતો તૈયાર કરો અને નકલ-શીટ બનાવો. તેને પ્રિન્ટ કરો કે ફોનમાં ખુલ્લી રાખો.","नीचे अपनी जानकारी तैयार करें और कॉपी-शीट बनाएँ. उसे प्रिंट करें या फ़ोन में खुली रखें."],
+      ["નામ માટે અસલ ઓળખનો પુરાવો અને સરનામા માટે અસલ સરનામાનો પુરાવો સાથે લો. કયા કાગળો ચાલે તેની UIDAI ની યાદી નીચે સ્ત્રોતમાં છે.","नाम के लिए असली पहचान प्रमाण और पते के लिए असली पता प्रमाण साथ लें. कौन से काग़ज़ चलते हैं, इसकी UIDAI की सूची नीचे स्रोत में है."],
+      ["ફોર્મ નીચે બતાવેલા ખાના પ્રમાણે ભરો, ત્રણે જાહેરાતો વાંચો અને સહી કે અંગૂઠાની છાપ કરો.","फ़ॉर्म नीचे बताए खानों के अनुसार भरें, तीनों घोषणाएँ पढ़ें और हस्ताक्षर या अँगूठे का निशान लगाएँ."],
+      ["ફક્ત સરનામું બદલવું હોય તો myAadhaar પર ઓનલાઇન પણ થાય: આધાર નંબર અને રજિસ્ટર્ડ મોબાઇલ પર આવેલા OTP થી લૉગિન કરી સરનામાનો પુરાવો અપલોડ કરો.","केवल पता बदलना हो तो myAadhaar पर ऑनलाइन भी हो सकता है: आधार नंबर और रजिस्टर्ड मोबाइल पर आए OTP से लॉगिन करके पते का प्रमाण अपलोड करें."]
+     ],
+     ff:[
+      ["Type of enrolment",["‘Update’ (અપડેટ) પર ટિક કરો, ‘New Enrolment’ પર નહીં.","‘Update’ (अपडेट) पर टिक करें, ‘New Enrolment’ पर नहीं."]],
+      ["Residential status",["ભારતમાં રહેતા હો તો ‘Resident Indian’ પર ટિક કરો.","भारत में रहते हों तो ‘Resident Indian’ पर टिक करें."]],
+      ["Aadhaar Number (UID) અને અપડેટનો પ્રકાર",["તમારો આધાર નંબર ફોર્મમાં જાતે લખો; આ વેબસાઇટમાં ન લખો. પછી ફક્ત જે બદલવું છે તેના પર ટિક કરો: Mobile, Date of Birth, Address, Name, Gender, Email, Document update કે Language only. Biometric (ફોટો, આંગળી, આંખ) નું ખાનું ફક્ત એ બદલવા માટે છે.","अपना आधार नंबर फ़ॉर्म में खुद लिखें; इस वेबसाइट में न लिखें. फिर केवल जो बदलना है उसी पर टिक करें: Mobile, Date of Birth, Address, Name, Gender, Email, Document update या Language only. Biometric (फ़ोटो, उँगली, आँख) का खाना केवल उन्हें बदलने के लिए है."]],
+      ["Name",["ઓળખના પુરાવામાં છે તેમ પૂરું નામ લખો. શ્રી, શ્રીમતી જેવા શબ્દો કે ટાઇટલ ન લખો.","पहचान प्रमाण में जैसा है वैसा पूरा नाम लिखें. श्री, श्रीमती जैसे शब्द या टाइटल न लिखें."]],
+      ["Gender",["Male, Female કે Transgender માંથી એક પર ટિક કરો.","Male, Female या Transgender में से एक पर टिक करें."]],
+      ["Age or Date of Birth",["ઉંમર (વર્ષમાં) અથવા જન્મતારીખ DD/MM/YYYY રીતે લખો. જન્મતારીખનો પ્રકાર Approximate, Declared કે Verified હોય છે; Verified માટે જન્મતારીખનો પુરાવો જરૂરી છે.","उम्र (वर्षों में) या जन्मतिथि DD/MM/YYYY रूप में लिखें. जन्मतिथि का प्रकार Approximate, Declared या Verified होता है; Verified के लिए जन्मतिथि का प्रमाण ज़रूरी है."]],
+      ["Address",["ફોર્મ આ ક્રમમાં માંગે છે: C/o (વૈકલ્પિક), મકાન નં., શેરી/રોડ, લેન્ડમાર્ક, વોર્ડ નં., વિસ્તાર, ગામ/શહેર, પોસ્ટ ઓફિસ, જિલ્લો, તાલુકો, રાજ્ય, ઈ-મેઇલ, મોબાઇલ નં., PIN કોડ. પોસ્ટ ઓફિસ અને PIN કોડ ફરજિયાત છે. ફોર્મની સૂચના મુજબ રાજ્ય, જિલ્લો, તાલુકો અને ગામ PIN પરથી આપોઆપ આવે છે, તો પણ ચકાસી લો.","फ़ॉर्म इस क्रम में माँगता है: C/o (वैकल्पिक), मकान नं., गली/रोड, लैंडमार्क, वार्ड नं., क्षेत्र, गाँव/शहर, पोस्ट ऑफिस, जिला, तालुका, राज्य, ई-मेल, मोबाइल नं., पिन कोड. पोस्ट ऑफिस और पिन कोड अनिवार्य हैं. फ़ॉर्म की सूचना के अनुसार राज्य, जिला, तालुका और गाँव पिन से अपने-आप आ जाते हैं, फिर भी जाँच लें."]],
+      ["Verification Type",["‘Document Based’ (તમારા પુરાવાથી) કે ‘Head of Family Based’ (કુટુંબના વડાથી) માંથી એક પસંદ કરો.","‘Document Based’ (आपके प्रमाण से) या ‘Head of Family Based’ (परिवार के मुखिया से) में से एक चुनें."]],
+      ["Documents (POI, POA, DOB)",["ફોર્મમાં POI (ઓળખનો પુરાવો), POA (સરનામાનો પુરાવો) અને DOB (જન્મતારીખનો પુરાવો) ના ખાના છે. જન્મતારીખ Verified હોય તો DOB નો પુરાવો પણ લખો.","फ़ॉर्म में POI (पहचान प्रमाण), POA (पता प्रमाण) और DOB (जन्मतिथि प्रमाण) के खाने हैं. जन्मतिथि Verified हो तो DOB का प्रमाण भी लिखें."]],
+      ["Head of Family based",["કુટુંબના વડા દ્વારા ચકાસણી હોય તો ફોર્મમાં સંબંધ (Father, Mother, Guardian, Husband, Wife, Others), વડાનો આધાર નંબર, વડાનું નામ અને વડાની સહી ભરવાની હોય છે. તમે અને વડા બંને કેન્દ્ર પર જાઓ, સંબંધનો પુરાવો અને વડાનું તાજું આધાર સાથે લો.","परिवार के मुखिया से सत्यापन हो तो फ़ॉर्म में संबंध (Father, Mother, Guardian, Husband, Wife, Others), मुखिया का आधार नंबर, मुखिया का नाम और मुखिया के हस्ताक्षर भरने होते हैं. आप और मुखिया दोनों केंद्र पर जाएँ, संबंध का प्रमाण और मुखिया का ताज़ा आधार साथ लें."]],
+      ["Declarations",["સહી પહેલાં ત્રણ જાહેરાતો વાંચો (ઓળખની માહિતી વહેંચવા અને માહિતી સાચી હોવા અંગે).","हस्ताक्षर से पहले तीन घोषणाएँ पढ़ें (पहचान की जानकारी साझा करने और जानकारी सही होने के बारे में)."]],
+      ["Signature / Thumb impression",["તમારી સહી અથવા અંગૂઠાની છાપ. અસમર્થ વ્યક્તિ વતી તેના કાયદેસરના વાલી સહી કરે.","आपके हस्ताक्षर या अँगूठे का निशान. असमर्थ व्यक्ति की ओर से उसका क़ानूनी अभिभावक हस्ताक्षर करे."]],
+      ["Verifier / Enrolment agency",["ચકાસનારનો સિક્કો-સહી અને કેન્દ્રનો ભાગ ચકાસનાર અને કેન્દ્ર માટે છે.","सत्यापनकर्ता की मुहर-हस्ताक्षर और केंद्र वाला हिस्सा सत्यापनकर्ता और केंद्र के लिए है."]]
+     ],
+     rules:[
+      ["ફોર્મમાં ફક્ત અંગ્રેજી મોટા અક્ષરો (CAPITAL) માં લખો.","फ़ॉर्म में केवल अंग्रेज़ी बड़े अक्षरों (CAPITAL) में लिखें."],
+      ["નામ માટે અસલ ઓળખનો પુરાવો અને સરનામા માટે અસલ સરનામાનો પુરાવો સાથે લઈ જાઓ.","नाम के लिए असली पहचान प्रमाण और पते के लिए असली पता प्रमाण साथ ले जाएँ."],
+      ["તમારા કેન્દ્ર પર ફોર્મની નવી આવૃત્તિ હોઈ શકે. ખાનાનો ક્રમ થોડો અલગ હોય તો કેન્દ્રના ફોર્મ પ્રમાણે ભરો.","आपके केंद्र पर फ़ॉर्म का नया संस्करण हो सकता है. खानों का क्रम थोड़ा अलग हो तो केंद्र के फ़ॉर्म के अनुसार भरें."],
+      RU4,RU5
+     ],
+     src:[["UIDAI: Enrolment / Update form (adult)","https://uidai.gov.in/images/ENROLMENT-UPDATE_Form_Adult_update_V3.pdf"],["UIDAI: Updating data on Aadhaar","https://uidai.gov.in/en/my-aadhaar/about-your-aadhaar/updating-data-on-aadhaar"],["UIDAI: List of documents (ફોર્મમાં દર્શાવેલી લિંક)","https://uidai.gov.in/images/commdoc/02_01_2022_Aadhaar_List_of_documents.pdf"]]},
+
+    {id:"ration",doc:"ration",fields:APPL,
+     s:["નવું રેશન કાર્ડ","नया राशन कार्ड"],
+     t:["નવું રેશન કાર્ડ: અરજીની તૈયારી","नया राशन कार्ड: आवेदन की तैयारी"],
+     en:"New ration card (Form No. 2)",
+     intro:["સરકારી સેવા પાના મુજબ નવા રેશન કાર્ડનું ‘ફોર્મ નં. 2’ ડાઉનલોડ કરી જરૂરી કાગળો સાથે નજીકની ઝોનલ કે મામલતદાર કચેરીમાં આપી શકાય છે. કાગળસાથીના દસ્તાવેજ પાના મુજબ ગામમાં ઈ-ગ્રામ (VCE) કેન્દ્ર કે જન સેવા કેન્દ્રથી પણ અરજી થાય છે. તમારા જિલ્લામાં કઈ રીત ચાલે છે તે પૂછી લો.","सरकारी सेवा पेज के अनुसार नए राशन कार्ड का ‘फ़ॉर्म नं. 2’ डाउनलोड करके ज़रूरी काग़ज़ों के साथ नज़दीकी ज़ोनल या मामलतदार कार्यालय में दिया जा सकता है. कागज़साथी के दस्तावेज़ पेज के अनुसार गाँव में ई-ग्राम (VCE) केंद्र या जन सेवा केंद्र से भी आवेदन होता है. आपके जिले में कौन सा तरीका चलता है, पूछ लें."],
+     steps:[
+      ["બધા સભ્યોના નામ આધાર મુજબ લખી રાખો (નીચે યાદી બનાવો).","सभी सदस्यों के नाम आधार के अनुसार लिखकर रखें (नीचे सूची बनाएँ)."],
+      ["કાગળોની ઝેરોક્ષ કઢાવી અસલ સાથે લો.","काग़ज़ों की फ़ोटोकॉपी निकलवाकर असली के साथ लें."],
+      ["જન સેવા કેન્દ્ર કે ઈ-ગ્રામ કેન્દ્ર પર અરજી કરાવો.","जन सेवा केंद्र या ई-ग्राम केंद्र पर आवेदन करवाएँ."],
+      ["અરજી નંબરવાળી રસીદ માંગીને સાચવી રાખો.","आवेदन नंबर वाली रसीद माँगकर सँभालकर रखें."],
+      ["રસીદના નંબરથી અરજીની સ્થિતિ તપાસતા રહો.","रसीद के नंबर से आवेदन की स्थिति देखते रहें."]
+     ],
+     rules:[RU1,RU2,RU3,RU4,RU5],
+     src:[["India.gov.in: New ration card, Form No. 2 (Gujarat)","https://services.india.gov.in/service/detail/new-ration-card-form-no2"],["Digital Gujarat","https://www.digitalgujarat.gov.in"]]},
+
+    {id:"income",doc:"income",fields:APPL,
+     s:["આવકનો દાખલો","आय का दाखला"],
+     t:["આવકનો દાખલો: અરજીની તૈયારી","आय का दाखला: आवेदन की तैयारी"],
+     en:"Income certificate",
+     intro:["સરકારી સેવા પાના મુજબ આવકના દાખલા માટે Digital Gujarat પોર્ટલ પર ઓનલાઇન અરજી થાય છે. કાગળસાથીના દસ્તાવેજ પાના મુજબ ગામમાં તલાટી પાસેથી શરૂ કરી ઈ-ગ્રામ (VCE) કેન્દ્રથી અરજી કરાવાય છે; શહેરમાં જન સેવા કેન્દ્ર કે મામલતદાર કચેરી.","सरकारी सेवा पेज के अनुसार आय के दाखले के लिए Digital Gujarat पोर्टल पर ऑनलाइन आवेदन होता है. कागज़साथी के दस्तावेज़ पेज के अनुसार गाँव में तलाटी से शुरू करके ई-ग्राम (VCE) केंद्र से आवेदन करवाया जाता है; शहर में जन सेवा केंद्र या मामलतदार कार्यालय."],
+     steps:[
+      ["પરિવારની કુલ વાર્ષિક આવક કેટલી છે તે નક્કી કરી લો (નીચે સરવાળો કરી શકો).","परिवार की कुल सालाना आय कितनी है, यह तय कर लें (नीचे जोड़ कर सकते हैं)."],
+      ["સૌથી પહેલાં ગામના તલાટીને પૂછો કે તમારા કેસમાં દાખલો ક્યાંથી મળશે.","सबसे पहले गाँव के तलाटी से पूछें कि आपके केस में दाखला कहाँ से मिलेगा."],
+      ["સ્વ-ઘોષણાપત્રનો નમૂનો કેન્દ્ર પરથી લો.","स्व-घोषणा पत्र का नमूना केंद्र से लें."],
+      ["કાગળો સાથે અરજી કરાવો.","काग़ज़ों के साथ आवेदन करवाएँ."],
+      ["રસીદ સાચવો અને આપેલી તારીખે દાખલો લેવા જાઓ.","रसीद सँभालें और दी गई तारीख़ को दाखला लेने जाएँ."]
+     ],
+     rules:[RU1,RU2,RU3,RU4,RU5],
+     src:[["India.gov.in: Income certificate (Gujarat)","https://services.india.gov.in/service/detail/income-certificate-gujarat-1"],["Digital Gujarat","https://www.digitalgujarat.gov.in"]]},
+
+    {id:"caste",doc:"caste",fields:APPL,
+     s:["જાતિનો દાખલો","जाति का दाखला"],
+     t:["જાતિનો દાખલો: અરજીની તૈયારી","जाति का दाखला: आवेदन की तैयारी"],
+     en:"Caste certificate",
+     intro:["સરકારી સેવા પાના મુજબ જાતિના દાખલા માટે Digital Gujarat પોર્ટલ પર ઓનલાઇન અરજી થાય છે. સુરત જિલ્લાના સત્તાવાર પાના પર SC/ST જાતિ પ્રમાણપત્ર, SEBC અને નોન-ક્રીમી લેયર ઓનલાઇન અરજી માટે દર્શાવ્યા છે. Digital Gujarat હેલ્પ ડેસ્ક: 1800 233 5500.","सरकारी सेवा पेज के अनुसार जाति के दाखले के लिए Digital Gujarat पोर्टल पर ऑनलाइन आवेदन होता है. सूरत जिले के आधिकारिक पेज पर SC/ST जाति प्रमाणपत्र, SEBC और नॉन-क्रीमी लेयर ऑनलाइन आवेदन के लिए दिखाए गए हैं. Digital Gujarat हेल्प डेस्क: 1800 233 5500."],
+     steps:[
+      ["પહેલાં ચકાસો કે તમારી જાતિ સરકારની સત્તાવાર યાદી (SC, ST કે SEBC) માં આવે છે કે નહીં.","पहले जाँचें कि आपकी जाति सरकार की आधिकारिक सूची (SC, ST या SEBC) में आती है या नहीं."],
+      ["પિતાના કે પરિવારના જૂના જાતિના પુરાવા શોધી રાખો (નીચે યાદી બનાવો).","पिता या परिवार के पुराने जाति प्रमाण ढूँढकर रखें (नीचे सूची बनाएँ)."],
+      ["બધા કાગળોમાં જાતિનું નામ એકસરખું લખેલું છે કે નહીં તે જુઓ.","सभी काग़ज़ों में जाति का नाम एक जैसा लिखा है या नहीं, यह देखें."],
+      ["કચેરી કે કેન્દ્ર પર અરજી કરાવો.","कार्यालय या केंद्र पर आवेदन करवाएँ."],
+      ["રસીદ સાચવો. તપાસ માટે બોલાવે ત્યારે હાજર રહો.","रसीद सँभालें. जाँच के लिए बुलाएँ तब हाज़िर रहें."]
+     ],
+     rules:[RU1,RU2,RU3,RU4,RU5],
+     src:[["India.gov.in: Caste certificate (Gujarat)","https://services.india.gov.in/service/detail/online-application-of-caste-certificate"],["Surat district: certificates via Digital Gujarat","https://surat.nic.in/?p=2855"],["Digital Gujarat","https://www.digitalgujarat.gov.in"]]}
+  ];
+
+  var vals={};
+  function V(id){return vals[id]||(vals[id]={})}
+  function val(Gd,f){var v=V(Gd.id)[f.k];if(v!=null)return v;return(!Gd.latin&&f.prof)?(prof()[f.prof]||""):""}
+  function rowsOf(Gd){
+    var t=TBL[Gd.id];if(!t)return null;
+    var s=V(Gd.id);
+    if(!s.tbl){s.tbl=[];for(var i=0;i<t.rows;i++)s.tbl.push(t.cols.map(function(){return""}))}
+    return s.tbl}
+
+  function showDoc(id){
+    location.hash="home";
+    setTimeout(function(){
+      var all=document.querySelector("#catchips .segbtn");if(all)all.click();
+      var more=document.querySelector(".ks-more");if(more&&!more.hidden&&more.getBoundingClientRect().height>0)more.click();
+      var d=document.querySelector('.doc[data-id="'+id+'"]');if(!d)return;
+      if(!d.classList.contains("open")){var hd=d.querySelector(".doc-head");if(hd)hd.click()}
+      d.scrollIntoView({block:"start"})
+    },150)}
+
+  function fieldEl(Gd,f){
+    var id="fg-"+Gd.id+"-"+f.k;
+    var lab=h("label",{"for":id},[T(f.l)]);
+    if(f.req)lab.appendChild(h("span",{"class":"fg-req",text:T(U.req)}));
+    var inp;
+    if(f.sel){
+      inp=h("select",{id:id});
+      f.sel.forEach(function(o){var op=h("option",{value:o[0]});op.textContent=T(o[1]);inp.appendChild(op)})
+    }else{
+      inp=h("input",{id:id,type:"text",autocomplete:"off",spellcheck:"false",maxlength:String(f.max||60)});
+      if(f.im)inp.setAttribute("inputmode",f.im);
+      if(f.ph)inp.setAttribute("placeholder",f.ph);
+      if(f.up||Gd.latin){inp.className="fg-up";inp.setAttribute("autocapitalize","characters")}
+    }
+    inp.value=val(Gd,f);
+    function save(){V(Gd.id)[f.k]=inp.value}
+    inp.addEventListener("input",save);inp.addEventListener("change",save);
+    return h("div",{"class":"field"},[lab,inp])}
+
+  function tableEl(Gd){
+    var t=TBL[Gd.id];if(!t)return null;
+    var rows=rowsOf(Gd),wrap=h("div",{"class":"fg-tbl"}),total=null;
+    wrap.appendChild(h("strong",{text:T(t.title)}));
+    var head=h("div",{"class":"fg-tr fg-th"});head.style.setProperty("--n",String(t.cols.length));
+    t.cols.forEach(function(c){head.appendChild(h("span",{text:T(c.l)}))});
+    wrap.appendChild(head);
+    function recalc(){
+      if(!total)return;var s=0;
+      rows.forEach(function(r){t.cols.forEach(function(c,ci){if(c.sum){var n=parseInt(String(r[ci]).replace(/[^0-9]/g,""),10);if(!isNaN(n))s+=n}})});
+      total.textContent=T(U.total)+": ₹ "+s.toLocaleString("en-IN")}
+    rows.forEach(function(r,ri){
+      var row=h("div",{"class":"fg-tr"});row.style.setProperty("--n",String(t.cols.length));
+      t.cols.forEach(function(c,ci){
+        var inp=h("input",{type:"text",autocomplete:"off",maxlength:String(c.max||60),"aria-label":T(c.l)+" "+(ri+1)});
+        if(c.im)inp.setAttribute("inputmode",c.im);
+        inp.value=r[ci]||"";
+        inp.addEventListener("input",function(){r[ci]=inp.value;recalc()});
+        row.appendChild(inp)});
+      wrap.appendChild(row)});
+    if(t.cols.some(function(c){return c.sum})){
+      total=h("p",{"class":"fg-total"});wrap.appendChild(total);
+      wrap.appendChild(h("p",{"class":"hint",text:T(U.totnote)}));recalc()}
+    var add=h("button",{type:"button","class":"btn ghost",text:T(U.add)});
+    add.addEventListener("click",function(){
+      rows.push(t.cols.map(function(){return""}));renderForm(Gd);
+      var rs=document.querySelectorAll("#fg-form-"+Gd.id+" .fg-tbl .fg-tr");var last=rs[rs.length-1];
+      if(last){var i0=last.querySelector("input");if(i0)i0.focus()}});
+    wrap.appendChild(add);
+    return wrap}
+
+  function renderForm(Gd){
+    var box=document.getElementById("fg-form-"+Gd.id);if(!box)return;
+    clear(box);
+    var grid=h("div",{"class":"fg-grid"});
+    Gd.fields.forEach(function(f){grid.appendChild(fieldEl(Gd,f))});
+    box.appendChild(grid);
+    var tb=tableEl(Gd);if(tb)box.appendChild(tb)}
+
+  function sheetData(Gd){
+    var rows=Gd.fields.map(function(f){
+      var v=String(val(Gd,f)||"").trim();
+      if(Gd.latin||f.up)v=v.toUpperCase();
+      return [T(f.l),v,!!f.req]});
+    var t=TBL[Gd.id],tb=null;
+    if(t){
+      var rr=rowsOf(Gd).filter(function(r){return r.some(function(x){return String(x).trim()})});
+      while(rr.length<3)rr.push(t.cols.map(function(){return""}));
+      var sum=null;
+      if(t.cols.some(function(c){return c.sum})){sum=0;rowsOf(Gd).forEach(function(r){t.cols.forEach(function(c,ci){if(c.sum){var n=parseInt(String(r[ci]).replace(/[^0-9]/g,""),10);if(!isNaN(n))sum+=n}})})}
+      tb={title:T(t.title),cols:t.cols.map(function(c){return T(c.l)}),rows:rr,sum:sum}}
+    return {rows:rows,tb:tb}}
+
+  function sheetEl(Gd){
+    var d=sheetData(Gd),box=h("div",{"class":"fg-sheet"});
+    box.appendChild(h("h3",{text:T(U.sheetT)+": "+T(Gd.t)}));
+    box.appendChild(h("p",{"class":"hint",text:Gd.en}));
+    var tbl=h("table"),th=h("thead"),trh=h("tr");
+    trh.appendChild(h("th",{scope:"col",text:T(U.c1)}));trh.appendChild(h("th",{scope:"col",text:T(U.c2)}));
+    th.appendChild(trh);tbl.appendChild(th);
+    var body=h("tbody");
+    d.rows.forEach(function(r){
+      var tr=h("tr"),hd=h("th",{scope:"row"}),td=h("td",{"class":"v"});
+      hd.appendChild(document.createTextNode(r[0]));
+      if(r[2])hd.appendChild(h("span",{"class":"fg-req",text:T(U.req)}));
+      td.textContent=r[1];tr.appendChild(hd);tr.appendChild(td);body.appendChild(tr)});
+    tbl.appendChild(body);box.appendChild(tbl);
+    if(d.tb){
+      box.appendChild(h("h3",{text:d.tb.title}));
+      var t2=h("table"),h2=h("thead"),r2=h("tr");
+      d.tb.cols.forEach(function(c){r2.appendChild(h("th",{scope:"col",text:c}))});
+      h2.appendChild(r2);t2.appendChild(h2);
+      var b2=h("tbody");
+      d.tb.rows.forEach(function(r){var tr=h("tr");r.forEach(function(x){var td=h("td");td.textContent=x;tr.appendChild(td)});b2.appendChild(tr)});
+      t2.appendChild(b2);box.appendChild(t2);
+      if(d.tb.sum!==null)box.appendChild(h("p",{"class":"fg-total",text:T(U.total)+": ₹ "+d.tb.sum.toLocaleString("en-IN")}))}
+    box.appendChild(h("p",{"class":"fg-fine",text:T(U.sheetNote)}));
+    return box}
+
+  function sheetText(Gd){
+    var d=sheetData(Gd),L=[T(U.sheetT)+": "+T(Gd.t),""];
+    d.rows.forEach(function(r){L.push(r[0]+": "+r[1])});
+    if(d.tb){L.push("");L.push(d.tb.title);d.tb.rows.forEach(function(r){L.push(r.join(" | "))});if(d.tb.sum!==null)L.push(T(U.total)+": ₹ "+d.tb.sum)}
+    L.push("");L.push(T(U.sheetNote));return L.join("\n")}
+
+  function copyText(txt,note){
+    function done(){note.textContent=T(U.copied);setTimeout(function(){note.textContent=""},2500)}
+    function fallback(){
+      var ta=h("textarea",{readonly:"",style:"position:fixed;opacity:0"});ta.value=txt;document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done()}catch(e){}
+      document.body.removeChild(ta)}
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback);return}}catch(e){}
+    fallback()}
+
+  function makeSheet(Gd){
+    var box=document.getElementById("fg-sheet-"+Gd.id);if(!box)return;
+    clear(box);
+    var sh=sheetEl(Gd);box.appendChild(sh);
+    var act=h("div",{"class":"fg-actions"}),note=h("span",{"class":"hint","aria-live":"polite"});
+    var pr=h("button",{type:"button","class":"btn",text:T(U.print)});
+    pr.addEventListener("click",function(){window.print()});
+    var cp=h("button",{type:"button","class":"btn ghost",text:T(U.copy)});
+    cp.addEventListener("click",function(){copyText(sheetText(Gd),note)});
+    act.appendChild(pr);act.appendChild(cp);act.appendChild(note);box.appendChild(act);
+    sh.scrollIntoView({block:"start"})}
+
+  var secs={};
+  function renderGuide(Gd){
+    var sec=secs[Gd.id];clear(sec);
+    sec.setAttribute("aria-labelledby","fg-h-"+Gd.id);
+    sec.appendChild(h("h2",{id:"fg-h-"+Gd.id,text:T(Gd.t)}));
+    sec.appendChild(h("p",{"class":"lead",text:Gd.en}));
+    sec.appendChild(h("span",{"class":"fg-badge "+(Gd.verified?"ok":"ask"),text:T(Gd.verified?U.ok:U.ask)}));
+    sec.appendChild(h("p",{text:T(Gd.intro)}));
+    if(!Gd.verified)sec.appendChild(h("div",{"class":"fg-note",role:"note"},[h("p",{text:T(U.asknote)})]));
+    var db=h("button",{type:"button","class":"btn ghost","data-ks-sub":"1",text:T(U.docs)});
+    db.addEventListener("click",function(){showDoc(Gd.doc)});
+    sec.appendChild(db);
+    sec.appendChild(h("h3",{text:T(U.hSteps)}));
+    sec.appendChild(h("ol",{"class":"fg-steps"},Gd.steps.map(function(s){return h("li",{text:T(s)})})));
+    if(Gd.ff){
+      sec.appendChild(h("h3",{text:T(U.hFields)}));
+      sec.appendChild(h("ul",{"class":"fg-fields"},Gd.ff.map(function(x){return h("li",{},[h("b",{text:x[0]}),h("span",{text:T(x[1])})])})))}
+    sec.appendChild(h("h3",{text:T(U.hRules)}));
+    sec.appendChild(h("ul",{"class":"fg-rules"},Gd.rules.map(function(r){return h("li",{text:T(r)})})));
+    sec.appendChild(h("h3",{text:T(U.hSheet)}));
+    sec.appendChild(h("p",{"class":"hint",text:T(U.priv)}));
+    if(Gd.latin)sec.appendChild(h("p",{"class":"hint",text:T(U.latin)}));
+    else sec.appendChild(h("p",{"class":"hint",text:T(U.pre)}));
+    sec.appendChild(h("div",{id:"fg-form-"+Gd.id}));
+    var mk=h("button",{type:"button","class":"btn",text:T(U.make)});
+    mk.addEventListener("click",function(){makeSheet(Gd)});
+    sec.appendChild(h("div",{"class":"fg-actions"},[mk]));
+    sec.appendChild(h("div",{id:"fg-sheet-"+Gd.id}));
+    sec.appendChild(h("h3",{text:T(U.hSrc)}));
+    sec.appendChild(h("div",{"class":"links"},Gd.src.map(function(s){return h("a",{"class":"btn ghost",href:s[1],target:"_blank",rel:"noopener",text:s[0]})})));
+    renderForm(Gd)}
+
+  var entry=h("div",{"class":"card fg-entry",id:"fg-entry"});
+  forms.insertBefore(entry,prof0);
+  function renderEntry(){
+    clear(entry);
+    entry.appendChild(h("h3",{text:T(U.eTitle)}));
+    entry.appendChild(h("p",{text:T(U.eLead)}));
+    var list=h("div",{"class":"fg-list"});
+    G.forEach(function(Gd){
+      var a=h("a",{"class":"fg-go",href:"#fg-"+Gd.id}),l=h("span");
+      l.appendChild(document.createTextNode(T(Gd.s)));
+      l.appendChild(h("small",{text:T(Gd.verified?U.ok:U.ask)}));
+      var ch=h("span");ch.setAttribute("aria-hidden","true");
+      ch.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+      a.appendChild(l);a.appendChild(ch);list.appendChild(a)});
+    entry.appendChild(list)}
+
+  G.forEach(function(Gd){
+    var s=h("section",{"class":"sec","data-view":"fg-"+Gd.id});s.hidden=true;
+    host.insertBefore(s,forms.nextSibling);secs[Gd.id]=s});
+  function renderAll(){renderEntry();G.forEach(renderGuide)}
+  renderAll();
+  try{new MutationObserver(renderAll).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
+})();
+</script>
 <script id="ks-back">
 (function(){
   var bar=document.querySelector(".appbar");if(!bar)return;
   // પાછા જવાની જગ્યા, જો એપમાં પાછળ કશું ન હોય (સીધી લિંકથી આવ્યા હોય)
-  var PARENT={vidyarthi:"vibhag",mahila:"vibhag",bharti:"vibhag",farmer:"vibhag",calendar:"vibhag",faq:"vibhag",feedback:"more",about:"more",contact:"more",vibhag:"home",forms:"home",services:"home",more:"home"};
+  var PARENT={vidyarthi:"vibhag",mahila:"vibhag",bharti:"vibhag",farmer:"vibhag",calendar:"vibhag",faq:"vibhag",feedback:"more",about:"more",contact:"more",vibhag:"home",forms:"home",services:"home",more:"home","fg-aadhaar":"forms","fg-ration":"forms","fg-income":"forms","fg-caste":"forms"};
   var btn=document.createElement("button");
   btn.type="button";btn.className="ks-back";btn.hidden=true;
   btn.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span>';
@@ -3041,7 +3461,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     },0);
   });
   document.addEventListener("click",function(e){
-    if(e.target.closest&&e.target.closest("[data-filter]")){filtered=true;setTimeout(sync,0)}
+    if(e.target.closest&&e.target.closest("[data-filter],[data-ks-sub]")){filtered=true;setTimeout(sync,0)}
   },true);
   btn.addEventListener("click",function(){
     var k=key();
