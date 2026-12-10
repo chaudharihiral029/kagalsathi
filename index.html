@@ -1469,8 +1469,8 @@ footer { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
   });
 
   // App-style views: home, office, about, contact
-  var VIEWS = ["home", "calendar", "forms", "services", "more", "faq", "feedback", "about", "contact", "farmer", "mahila", "vidyarthi", "bharti", "vibhag"];
-  var TABOF = { home: "home", calendar: "vibhag", forms: "forms", services: "services", more: "more", faq: "more", feedback: "more", about: "more", contact: "more", farmer: "vibhag", mahila: "vibhag", vidyarthi: "vibhag", bharti: "vibhag", vibhag: "vibhag" };
+  var VIEWS = ["home", "calendar", "forms", "services", "more", "faq", "feedback", "about", "contact", "farmer", "mahila", "vidyarthi", "bharti", "vibhag", "fg-aadhaar", "fg-ration", "fg-income", "fg-caste"];
+  var TABOF = { home: "home", calendar: "vibhag", forms: "forms", services: "services", more: "more", faq: "more", feedback: "more", about: "more", contact: "more", farmer: "vibhag", mahila: "vibhag", vidyarthi: "vibhag", bharti: "vibhag", vibhag: "vibhag", "fg-aadhaar": "forms", "fg-ration": "forms", "fg-income": "forms", "fg-caste": "forms" };
   var ALIAS = { office: "services" };
   var tabs = document.querySelectorAll(".tab");
   function renderView(name) {
@@ -3004,7 +3004,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 (function(){
   var bar=document.querySelector(".appbar");if(!bar)return;
   // પાછા જવાની જગ્યા, જો એપમાં પાછળ કશું ન હોય (સીધી લિંકથી આવ્યા હોય)
-  var PARENT={vidyarthi:"vibhag",mahila:"vibhag",bharti:"vibhag",farmer:"vibhag",calendar:"vibhag",faq:"vibhag",feedback:"more",about:"more",contact:"more",vibhag:"home",forms:"home",services:"home",more:"home"};
+  var PARENT={vidyarthi:"vibhag",mahila:"vibhag",bharti:"vibhag",farmer:"vibhag",calendar:"vibhag",faq:"vibhag",feedback:"more",about:"more",contact:"more",vibhag:"home",forms:"home",services:"home",more:"home","fg-aadhaar":"forms","fg-ration":"forms","fg-income":"forms","fg-caste":"forms"};
   var btn=document.createElement("button");
   btn.type="button";btn.className="ks-back";btn.hidden=true;
   btn.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span>';
@@ -3041,7 +3041,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     },0);
   });
   document.addEventListener("click",function(e){
-    if(e.target.closest&&e.target.closest("[data-filter]")){filtered=true;setTimeout(sync,0)}
+    if(e.target.closest&&e.target.closest("[data-filter],[data-ks-sub]")){filtered=true;setTimeout(sync,0)}
   },true);
   btn.addEventListener("click",function(){
     var k=key();
