@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8fc">
+<title>કાગળસાથી — નવું હોમપેજ પ્રોટોટાઇપ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fc;--paper:#fff;--ink:#17213d;--muted:#65708a;--line:#e4e8f1;--blue:#3154a5;--pale:#edf2ff;--green:#eaf6ef;--shadow:0 12px 36px rgba(27,43,82,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans Gujarati",system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:34px 22px 64px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:72px}.mark{width:44px;height:44px;border-radius:14px;background:var(--blue);color:white;display:grid;place-items:center;font-weight:700;font-size:19px}.brand{font-size:20px;font-weight:700}.tag{color:var(--muted);font-size:13px;margin-left:auto}
+.hero{text-align:center;max-width:700px;margin:0 auto 52px}.eyebrow{color:var(--blue);font-weight:600;font-size:14px}.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.35;margin:12px 0 14px}.hero p{color:var(--muted);margin:0 auto 28px;max-width:570px}
+.search{display:flex;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:var(--shadow);max-width:650px;margin:auto}.search input{min-width:0;flex:1;border:0;outline:0;background:transparent;padding:10px 14px;font:inherit;color:var(--ink)}.search button,.primary{border:0;border-radius:12px;background:var(--blue);color:white;font:600 15px inherit;padding:12px 22px;cursor:pointer}
+.hint{color:var(--muted);font-size:13px;margin-top:12px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 18px}.section-head h2{font-size:21px;margin:0}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.feature{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:left;cursor:pointer;min-height:178px;transition:.15s;box-shadow:0 3px 14px rgba(27,43,82,.025)}.feature:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cbd5ee}.symbol{width:44px;height:44px;border-radius:14px;background:var(--pale);display:grid;place-items:center;font-size:22px;margin-bottom:14px}.feature h3{font-size:18px;margin:0 0 6px}.feature p{margin:0;color:var(--muted);font-size:14px}.arrow{display:block;color:var(--blue);font-size:13px;font-weight:600;margin-top:14px}
+.docs-cta{margin:30px 0 0;background:#eef2fa;border-radius:18px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.docs-cta h2{font-size:18px;margin:0 0 4px}.docs-cta p{margin:0;color:var(--muted);font-size:14px}.docs-cta a{white-space:nowrap;text-decoration:none;background:var(--blue);color:white;padding:12px 18px;border-radius:12px;font-weight:600}
+.notice{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
+.panel{display:none;margin-top:22px;background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}.panel.show{display:block}.panel h3{margin:0 0 8px;font-size:19px}.panel p{margin:0 0 14px;color:var(--muted)}.panel .close{float:right;border:0;background:var(--pale);border-radius:9px;padding:7px 12px;color:var(--blue);cursor:pointer;font:inherit}.results{display:grid;gap:8px;margin-top:16px}.result{padding:12px 14px;background:#f7f8fc;border:1px solid var(--line);border-radius:12px;text-align:left}.result b{display:block}.result small{color:var(--muted)}
+@media(max-width:600px){main{padding:22px 16px 42px}header{margin-bottom:48px}.tag{font-size:11px}.grid{grid-template-columns:1fr;gap:12px}.feature{min-height:0;padding:18px}.docs-cta{align-items:flex-start;flex-direction:column}.docs-cta a{width:100%;text-align:center}.search button{padding:10px 14px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="mark">કા</div><div class="brand">કાગળસાથી</div><div class="tag">મફત · ગુજરાતી · સરળ માર્ગદર્શન</div></header>
+<section class="hero">
+<div class="eyebrow">સરકારી કામ હવે સમજવું સરળ</div>
+<h1>નમસ્તે! આજે તમારે કયું કામ કરાવવું છે?</h1>
+<p>તમારું કામ શોધો, જરૂરી કાગળ સમજો અને શરૂઆતથી અંત સુધીના પગલાં જાણો.</p>
+<form class="search" id="searchForm"><input id="q" type="search" placeholder="જેમ કે આવકનો દાખલો, રેશન કાર્ડ, આધાર..." aria-label="તમારું કામ શોધો"><button type="submit">શોધો</button></form>
+<div class="hint">કામનું નામ લખો અથવા નીચેના ચાર રસ્તામાંથી પસંદ કરો.</div>
+</section>
+<section>
+<div class="section-head"><h2>તમારા કામ માટે ચાર સરળ રસ્તા</h2><p>જે રીતે સમજવું હોય તે રીતે શરૂ કરો</p></div>
+<div class="grid">
+<button class="feature" data-panel="task"><span class="symbol">🔎</span><h3>મારું કામ શું છે?</h3><p>તમારે શું કરાવવું છે તે કહો; યોગ્ય સેવા અને શરૂઆત ક્યાંથી કરવી તે શોધો.</p><span class="arrow">કામ શોધો →</span></button>
+<button class="feature" data-panel="progress"><span class="symbol">☑️</span><h3>મારું Progress</h3><p>તમારા કામના પગલાં અને તૈયાર થયેલા કાગળોની યાદી એક જગ્યાએ રાખો.</p><span class="arrow">મારી યાદી જુઓ →</span></button>
+<button class="feature" data-panel="help"><span class="symbol">💬</span><h3>મને મદદ જોઈએ</h3><p>કયો કાગળ નથી, ક્યાં અટક્યા છો કે શું સમજાતું નથી — સરળ રીતે પૂછો.</p><span class="arrow">મદદ મેળવો →</span></button>
+<button class="feature" data-panel="journey"><span class="symbol">🧭</span><h3>કામની સફર</h3><p>અરજીથી લઈને તપાસ અને પ્રમાણપત્ર મળવા સુધીની આખી પ્રક્રિયા સમજો.</p><span class="arrow">પગલાં જુઓ →</span></button>
+</div>
+<div class="panel" id="panel" aria-live="polite"><button class="close" id="closePanel" type="button">બંધ કરો ✕</button><div id="panelContent"></div></div>
+<div class="docs-cta"><div><h2>બધા દસ્તાવેજો એક જગ્યાએ</h2><p>આવક, જાતિ, રેશન કાર્ડ, જમીન, આધાર અને બીજા બધા માર્ગદર્શનો જુઓ.</p></div><a href="index.html#home">બધા દસ્તાવેજો જુઓ →</a></div>
+</section>
+<p class="notice">કાગળસાથી સરકારી વેબસાઇટ નથી. માહિતી સામાન્ય માર્ગદર્શન માટે છે; અરજી કરતાં પહેલાં સંબંધિત કચેરીમાં ચકાસો.</p>
+</main>
+<script>
+const panel=document.getElementById('panel'),content=document.getElementById('panelContent');
+const data={
+task:['તમારું કામ શોધો','નીચે શોધમાં કામનું નામ લખો. હાલના દસ્તાવેજ માર્ગદર્શનમાં તમને સંબંધિત માહિતી મળશે.','index.html#home','દસ્તાવેજોની યાદી ખોલો'],
+progress:['તમારી પ્રગતિ','આગળના તબક્કામાં અહીં તમે પસંદ કરેલા કામના પગલાં ટિક કરી શકશો. હાલ માટે દસ્તાવેજોની યાદીમાં દરેક કાગળની ચેકલિસ્ટ ખોલો.','index.html#home','ચેકલિસ્ટ શરૂ કરો'],
+help:['તમને ક્યાં મદદ જોઈએ છે?','કયો કાગળ નથી અથવા કઈ બાબત સમજાતી નથી તે જાણવા માટે સંબંધિત દસ્તાવેજની “આ કાગળ મારી પાસે નથી” મદદ જુઓ.','index.html#home','મદદ અને વિકલ્પો જુઓ'],
+journey:['કામની સફર','દરેક દસ્તાવેજમાં ક્યાં જવું, કયા કાગળ લેવા, અરજી કેવી રીતે કરવી અને પછી શું કરવું તે પગલાં આપેલા છે.','index.html#home','સફર શરૂ કરો']
+};
+document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>{const d=data[b.dataset.panel];content.innerHTML='<h3>'+d[0]+'</h3><p>'+d[1]+'</p><a class="primary" style="display:inline-block;text-decoration:none" href="'+d[2]+'">'+d[3]+' →</a>';panel.classList.add('show');panel.scrollIntoView({behavior:'smooth',block:'nearest'});}));
+document.getElementById('closePanel').addEventListener('click',()=>panel.classList.remove('show'));
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('q').value.trim();if(!q){document.getElementById('q').focus();return;}location.href='index.html#home';});
+</script>
+</body></html>
