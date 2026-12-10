@@ -310,7 +310,7 @@ footer { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
     </details>
   </header>
 
-  <main class="wrap ks-main" style="gap:34px"><section class="ks-start" data-view="home"><div class="ks-start-head"><p class="ks-eyebrow">સરકારી કામ હવે સમજવું સરળ</p><h2>આજે તમારે કયું કામ કરાવવું છે?</h2><p>તમારા કામ પ્રમાણે શરૂઆત કરો. જરૂરી કાગળથી લઈને અરજીના પગલાં સુધી સરળ માર્ગદર્શન મેળવો.</p></div><div class="ks-concepts"><a class="ks-concept" href="#documents" data-ks-mode="task"><span class="ks-concept-icon">⌕</span><span><b>મારું કામ શું છે?</b><small>તમારું કામ શોધો અને યોગ્ય દસ્તાવેજથી શરૂઆત કરો.</small></span><i>→</i></a><a class="ks-concept" href="#documents" data-ks-mode="progress"><span class="ks-concept-icon">✓</span><span><b>મારું Progress</b><small>દરેક દસ્તાવેજની ચેકલિસ્ટમાં શું પૂરું થયું તે જુઓ.</small></span><i>→</i></a><a class="ks-concept" href="#documents" data-ks-mode="help"><span class="ks-concept-icon">?</span><span><b>મને મદદ જોઈએ</b><small>કયો કાગળ નથી અથવા ક્યાં અટક્યા છો તે સમજો.</small></span><i>→</i></a><a class="ks-concept" href="#documents" data-ks-mode="journey"><span class="ks-concept-icon">➜</span><span><b>કામની સફર</b><small>ક્યાં જવું, શું આપવું અને આગળ શું કરવું તે જાણો.</small></span><i>→</i></a></div><a class="ks-all-docs" href="#documents"><span><b>બધા દસ્તાવેજો જુઓ</b><small>બધી સેવાઓ અને દસ્તાવેજ માર્ગદર્શિકા એક જગ્યાએ</small></span><strong>→</strong></a></section>
+  <main class="wrap" style="gap:28px">
     <section class="sec" data-view="home" aria-label="વિભાગ">
       <h2 class="sh">વિભાગ પસંદ કરો</h2>
       <div class="tiles">
@@ -322,8 +322,8 @@ footer { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
         <button class="tile" type="button" data-filter="power"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span>વીજ કનેક્શન<small>ઘર અને ખેતી</small></span></button>
       </div>
     </section>
-    <section class="sec ks-docs-view" aria-labelledby="h-docs" data-view="documents">
-      <h2 id="h-docs">બધા દસ્તાવેજો અને સેવાઓ</h2><p class="lead" id="ks-doc-mode" aria-live="polite">તમારા કામનું નામ શોધો અથવા યાદીમાંથી પસંદ કરો.</p><div class="searchbox ks-doc-search"><label for="search-docs" class="sr">દસ્તાવેજ શોધો</label><input id="search-docs" type="search" placeholder="દસ્તાવેજ શોધો, જેમ કે આધાર, આવક, રેશન કાર્ડ" autocomplete="off"></div>
+    <section class="sec" aria-labelledby="h-docs" data-view="home">
+      <h2 id="h-docs">તમારે કયો દસ્તાવેજ જોઈએ છે?</h2>
       <div class="seg" id="catchips" role="group" aria-label="વિભાગ પસંદ કરો"></div>
       <p class="rulebox" id="catnote" hidden></p>
       <div class="searchbox">
@@ -1469,8 +1469,8 @@ footer { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
   });
 
   // App-style views: home, office, about, contact
-  var VIEWS = ["home", "documents", "calendar", "forms", "services", "more", "faq", "feedback", "about", "contact", "farmer", "mahila", "vidyarthi", "bharti", "vibhag", "fg-aadhaar", "fg-ration", "fg-income", "fg-caste"];
-  var TABOF = { home: "home", documents: "home", calendar: "vibhag", forms: "forms", services: "services", more: "more", faq: "more", feedback: "more", about: "more", contact: "more", farmer: "vibhag", mahila: "vibhag", vidyarthi: "vibhag", bharti: "vibhag", vibhag: "vibhag", "fg-aadhaar": "forms", "fg-ration": "forms", "fg-income": "forms", "fg-caste": "forms" };
+  var VIEWS = ["home", "calendar", "forms", "services", "more", "faq", "feedback", "about", "contact", "farmer", "mahila", "vidyarthi", "bharti", "vibhag", "fg-aadhaar", "fg-ration", "fg-income", "fg-caste"];
+  var TABOF = { home: "home", calendar: "vibhag", forms: "forms", services: "services", more: "more", faq: "more", feedback: "more", about: "more", contact: "more", farmer: "vibhag", mahila: "vibhag", vidyarthi: "vibhag", bharti: "vibhag", vibhag: "vibhag", "fg-aadhaar": "forms", "fg-ration": "forms", "fg-income": "forms", "fg-caste": "forms" };
   var ALIAS = { office: "services" };
   var tabs = document.querySelectorAll(".tab");
   function renderView(name) {
@@ -3230,7 +3230,7 @@ section[data-view^="fg-"] .fg-sheet h3:first-child{margin-top:0}
     return s.tbl}
 
   function showDoc(id){
-    location.hash="documents";
+    location.hash="home";
     setTimeout(function(){
       var all=document.querySelector("#catchips .segbtn");if(all)all.click();
       var more=document.querySelector(".ks-more");if(more&&!more.hidden&&more.getBoundingClientRect().height>0)more.click();
