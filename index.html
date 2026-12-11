@@ -322,6 +322,19 @@ footer { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
         <button class="tile" type="button" data-filter="power"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span>વીજ કનેક્શન<small>ઘર અને ખેતી</small></span></button>
       </div>
     </section>
+    <section class="sec qa" aria-labelledby="h-qa" data-view="home">
+      <div class="qa-head"><h2 id="h-qa">વિભાગ પસંદ કરો</h2><a href="#vibhag">બધા</a></div>
+      <div class="qa-grid">
+        <a class="qa-i" style="--c:#2f9e44" href="#farmer"><span class="qa-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 15c0-3-2.5-5-6-5 0 3.5 2.5 5 6 5z"/></svg></span><span>ખેડૂત વિભાગ</span></a>
+        <a class="qa-i" style="--c:#d6336c" href="#mahila"><span class="qa-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></span><span>મહિલા વિભાગ</span></a>
+        <a class="qa-i" style="--c:#1c7ed6" href="#vidyarthi"><span class="qa-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5"/></svg></span><span>વિદ્યાર્થી વિભાગ</span></a>
+        <a class="qa-i" style="--c:#7048e8" href="#bharti"><span class="qa-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 13h17"/></svg></span><span>સરકારી ભરતી</span></a>
+        <a class="qa-i" style="--c:#9c36b5" href="#forms"><span class="qa-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6"/></svg></span><span>ડાઉનલોડ ફોર્મ</span></a>
+        <a class="qa-i" style="--c:#0c8599" href="#calendar"><span class="qa-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span>સરકારી કેલેન્ડર</span></a>
+        <a class="qa-i" style="--c:#f76707" href="#services"><span class="qa-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span>વીજળી અને સેવાઓ</span></a>
+        <a class="qa-i" style="--c:#66a80f" href="#faq"><span class="qa-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></span><span>પ્રશ્નો અને જવાબ</span></a>
+      </div>
+    </section>
     <section class="sec" aria-labelledby="h-docs" data-view="home">
       <h2 id="h-docs">તમારે કયો દસ્તાવેજ જોઈએ છે?</h2>
       <div class="seg" id="catchips" role="group" aria-label="વિભાગ પસંદ કરો"></div>
@@ -3051,6 +3064,49 @@ section[data-view^="fg-"] .fg-sheet h3:first-child{margin-top:0}
   .fg-sheet thead th{background:#eee}
   .fg-sheet .fg-fine{color:#000}
 }
+</style>
+<style id="ks-home-clean">
+/* હોમ પેજ: સાફ અને સરળ લુક. આ આખો બ્લૉક કાઢી નાખો તો પહેલાનો લુક પાછો આવશે. */
+.sec[data-view="home"]:not(:has(*)){display:none}
+
+/* ઉપરનો હીરો */
+header.top.hero{background:var(--stamp-tint);background-image:none;border:0;border-radius:22px!important;box-shadow:none;padding:66px 16px 16px!important;gap:10px}
+header.top.hero .lead{display:none}
+header.top.hero h1{font-size:1.4rem!important;line-height:1.4}
+header.top.hero>.hero-tag{position:absolute;top:24px;left:16px;max-width:calc(100% - 150px);transform:none;border:0;border-radius:999px;background:var(--surface);color:var(--stamp);padding:3px 12px;font-size:.76rem;line-height:1.5}
+header.top.hero>.ks-lang{top:12px;right:12px;background:var(--surface);border:0;border-radius:999px;padding:2px}
+header.top.hero .ks-lang button{border-radius:999px}
+header.top.hero .ks-lang button[aria-pressed="true"]{background:var(--stamp);color:var(--brand-ink)}
+#hero-search .searchbox input{border:1px solid var(--line);border-radius:14px;min-height:52px;box-shadow:0 2px 8px rgba(20,24,58,.08)}
+#hero-search .ks-mic{border-radius:50%}
+details.notice.slim{background:var(--surface);border:0;border-radius:12px;color:var(--muted)}
+
+/* મથાળા */
+.sec[data-view="home"]>h2,.qa-head h2{border:0;padding:0;margin:0;font-size:1.1rem}
+
+/* ઝડપી વિભાગ (આઇકન ગ્રીડ) */
+.qa-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.qa-head a{display:inline-flex;align-items:center;min-height:44px;padding-inline:6px;font-size:.92rem;font-weight:700;color:var(--stamp);text-decoration:none}
+.qa-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qa-i{--c:var(--stamp);display:flex;flex-direction:column;align-items:center;gap:6px;min-height:96px;padding:12px 4px 10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;font-size:.8rem;font-weight:700;line-height:1.35;text-align:center;box-shadow:0 1px 3px rgba(20,24,58,.05);transition:transform .12s}
+.qa-i:active{transform:scale(.96)}
+.qa-i:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.qa-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+.qa-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:340px){.qa-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.qa-i:active{transform:none}}
+
+/* દસ્તાવેજની યાદી (નીચે) */
+.sec[data-view="home"] .segbtn{border:1px solid var(--line);border-radius:999px;padding-inline:16px}
+.sec[data-view="home"] .segbtn[aria-pressed="true"]{background:var(--stamp);color:var(--brand-ink);border-color:var(--stamp)}
+.sec[data-view="home"] select{border:1px solid var(--line);border-radius:12px}
+.appbar{border-bottom:1px solid var(--line)}
+.tabbar{border-top:1px solid var(--line)!important;box-shadow:0 -4px 16px rgba(20,24,58,.06)!important}
+.sec[data-view="home"] .doc{border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:0 1px 3px rgba(20,24,58,.06)!important}
+.sec[data-view="home"] .doc.open{border:1px solid var(--stamp)!important;box-shadow:0 6px 18px rgba(20,24,58,.10)!important}
+.sec[data-view="home"] .ico{border-radius:14px}
+.sec[data-view="home"] .ks-more{border:1px solid var(--line);border-radius:14px;box-shadow:none}
+.sec[data-view="home"] .habits li{border:1px solid var(--line);border-left:4px solid var(--stamp);border-radius:12px}
 </style>
 <script id="ks-guide-js">
 (function(){
