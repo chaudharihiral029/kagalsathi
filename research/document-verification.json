@@ -16,7 +16,15 @@
       "url": "https://dst.gujarat.gov.in/Home/ProjectsandInitiatives",
       "type": "official",
       "finding": "Digital Gujarat offers online and assisted-counter access; Jan Seva Kendra and e-Gram centres support citizens who need help applying.",
-      "applies_to": ["income", "caste", "ration", "ncl", "widow", "senior", "domicile"]
+      "applies_to": [
+        "income",
+        "caste",
+        "ration",
+        "ncl",
+        "widow",
+        "senior",
+        "domicile"
+      ]
     },
     {
       "topic": "Gujarat public service time limits for caste, NCL and EWS",
@@ -24,42 +32,63 @@
       "type": "official",
       "date": "2026-04-30",
       "finding": "The notified time limit is 7 days after sufficient supporting documents are received for SEBC caste, SEBC NCL, EWS income-and-assets, and SC caste certificates.",
-      "applies_to": ["caste", "ncl", "ews"]
+      "applies_to": [
+        "caste",
+        "ncl",
+        "ews"
+      ]
     },
     {
       "topic": "Digital Gujarat common services portal",
       "url": "https://gil.gujarat.gov.in/project-digital-gujarat.html",
       "type": "official",
       "finding": "Portal supports application submission, document upload, online payment and application tracking; assisted access is available through e-Gram and Jan Seva channels.",
-      "applies_to": ["income", "caste", "ncl", "ews", "domicile", "senior", "widow", "ration"]
+      "applies_to": [
+        "income",
+        "caste",
+        "ncl",
+        "ews",
+        "domicile",
+        "senior",
+        "widow",
+        "ration"
+      ]
     },
     {
       "topic": "Marriage registration",
       "url": "https://enagar2.gujarat.gov.in/enagarcms/marriage-registration",
       "type": "official",
       "finding": "eNagar describes online application, document upload, payment, appointment, original-document verification with witnesses, and digitally signed certificate delivery. Exact fees and statutory deadlines need confirmation from the applicable local registrar/rules.",
-      "applies_to": ["marriage"]
+      "applies_to": [
+        "marriage"
+      ]
     },
     {
       "topic": "EWS certificate - central criteria form",
       "url": "https://sje.gujarat.gov.in/downloads/gr_11022019_a.pdf",
       "type": "official",
       "finding": "The central EWS income-and-assets certificate form states annual family income below Rs 8 lakh and lists asset exclusions/thresholds. State and central EWS certificates must not be treated as interchangeable without checking the intended use.",
-      "applies_to": ["ews"]
+      "applies_to": [
+        "ews"
+      ]
     },
     {
       "topic": "Driving licence fees",
       "url": "https://staging.parivahan.gov.in/en/print/pdf/node/12",
       "type": "official",
       "finding": "The published fee table lists learner licence issue Rs 150, learner test Rs 50, driving test Rs 300 per vehicle class and driving licence issue Rs 200; confirm current amount in Sarathi before payment.",
-      "applies_to": ["license"]
+      "applies_to": [
+        "license"
+      ]
     },
     {
       "topic": "Police verification services",
       "url": "https://home.gujarat.gov.in/Upload/IT_ACTION_PLAN_2021_22.pdf",
       "type": "official",
       "finding": "Gujarat Police portal service descriptions distinguish local citizen services and Police Verification Certificate services; local police certificates and Passport Seva PCC must be described separately.",
-      "applies_to": ["pcc"]
+      "applies_to": [
+        "pcc"
+      ]
     }
   ],
   "known_conflicts_or_corrections": [
@@ -137,11 +166,140 @@
     }
   ],
   "next_work": [
-    "Verify each of the 34 document workflows against the responsible Gujarat department, UIDAI, ECI, ORGI, NHA, Parivahan, Passport Seva or DISCOM source as applicable.",
-    "Preserve existing papers and steps in their current order; explain each existing item in paper_notes and step_notes.",
-    "Add missing papers only in papers_more.",
-    "Use null for fees, processing times or validity that cannot be verified.",
-    "Add complete steps_full and ver=1 only where the actual workflow materially differs or has missing stages.",
-    "Validate the final JSON syntax and confirm that all 34 existing document IDs are present before any production integration."
+    "Complete per-paper paper_notes and per-step step_notes for all 34 documents while preserving the exact source arrays and order.",
+    "Verify the remaining 29 document workflows with responsible official authorities.",
+    "Add missing papers only in papers_more; use null for unverified fees, timelines and validity.",
+    "Build steps_full with ver=1 only where the verified actual process requires additional or reordered stages.",
+    "Validate final JSON structure, array alignment and all 34 document IDs before any production merge."
+  ],
+  "verified_updates": [
+    {
+      "document_id": "aadhaar",
+      "gujarati_guidance": "આધારમાં મોબાઇલ નંબર બદલવા માટે Aadhaar Seva Kendra અથવા India Post ના Aadhaar update centre પર જઈ શકાય છે. અલગથી demographic update કરાવવાનો વર્તમાન UIDAI દર ₹75 છે. એક સાથે biometric update થાય તો demographic update મફત છે. myAadhaar પર ઓનલાઇન સરનામું અપડેટ થાય છે; મોબાઇલ નંબર ઓનલાઇન બદલાય છે એવું ન લખવું.",
+      "total_fee_rs": 75,
+      "total_days": {
+        "min": null,
+        "max": null
+      },
+      "sources": [
+        {
+          "title": "Aadhaar Seva Kendra - UIDAI",
+          "url": "https://www.uidai.gov.in/en/aadhaar-seva-kendra",
+          "type": "official",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "Updating Data on Aadhaar - UIDAI",
+          "url": "https://uidai.gov.in/en/updating-data-on-aadhaar",
+          "type": "official",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "Aadhaar Updation - India Post",
+          "url": "https://www.indiapost.gov.in/otheronlineservices/aadhaar-updation",
+          "type": "official",
+          "date": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "document_id": "voter",
+      "gujarati_guidance": "મતદાર તરીકે નોંધણી માટે ભારતીય નાગરિકની ઉંમર સંબંધિત qualifying date પર 18 વર્ષ હોવી જોઈએ. નવું નામ ઉમેરવા Form 6 છે. પહેલેથી નોંધાયેલા મતદારના સરનામા બદલવા, વિગતો સુધારવા, replacement EPIC અથવા PwD marking માટે Form 8 છે. નામ મતદાર યાદીમાં છે કે નહીં તે પહેલાં તપાસવું.",
+      "total_fee_rs": 0,
+      "total_days": {
+        "min": null,
+        "max": null
+      },
+      "sources": [
+        {
+          "title": "How to Register to Vote - Election Commission of India",
+          "url": "https://www.eci.gov.in/faq/en/how-to-register/",
+          "type": "official",
+          "date": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "document_id": "ayushman",
+      "gujarati_guidance": "70 વર્ષ કે તેથી વધુ ઉંમરના બધા વડીલો, આવક કે આર્થિક સ્થિતિ ગમે તેવી હોય, AB-PMJAY હેઠળ પાત્ર છે. Aadhaar આધારિત e-KYC જરૂરી છે. આ 70+ માર્ગને ગુજરાતની અન્ય PMJAY-MA પાત્રતા શરતો સાથે ભેળવવો નહીં.",
+      "total_fee_rs": 0,
+      "total_days": {
+        "min": null,
+        "max": null
+      },
+      "sources": [
+        {
+          "title": "FAQs related to benefits for senior citizens under AB-PMJAY - NHA",
+          "url": "https://nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf",
+          "type": "official",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "Ayushman Vay Vandana coverage update - Press Information Bureau",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330009&lang=1&reg=6",
+          "type": "official",
+          "date": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "document_id": "late-reg",
+      "gujarati_guidance": "સામાન્ય નોંધણીનો સમય 21 દિવસ છે. 21 દિવસ પછી અને 30 દિવસની અંદર મોડી ફી સાથે નોંધણી થાય છે. 30 દિવસથી 1 વર્ષ સુધી District Registrar અથવા નક્કી કરેલી સત્તાની લેખિત મંજૂરી, ફી અને સ્વ-પ્રમાણિત દસ્તાવેજ જોઈએ. 1 વર્ષથી 2 વર્ષ સુધી District Magistrate, Sub-Divisional Magistrate અથવા અધિકૃત Executive Magistrate નો આદેશ જોઈએ. 2 વર્ષથી વધુ હોય તો Judicial Magistrate First Class નો આદેશ જોઈએ. 2026 નો સુધારો 01-10-2026 થી અમલમાં આવ્યો છે.",
+      "total_fee_rs": null,
+      "total_days": {
+        "min": null,
+        "max": null
+      },
+      "sources": [
+        {
+          "title": "Vital Statistics Division - Registrar General of India",
+          "url": "https://censusindia.gov.in/census.website/en/node/180",
+          "type": "official",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "Registration of Births and Deaths Act, Section 13 - IndiaCode",
+          "url": "https://indiacode.ecourtsindia.com/registration-births-deaths-act-1969/section/13/",
+          "type": "official",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "Registration of Births and Deaths (Amendment) Bill, 2026 - Gazette of India",
+          "url": "https://egazette.gov.in/WriteReadData/2026/274945.pdf",
+          "type": "official",
+          "date": "2026-07-24"
+        }
+      ]
+    },
+    {
+      "document_id": "pcc",
+      "gujarati_guidance": "વિદેશના વિઝા, નોકરી અથવા ઇમિગ્રેશન માટે Passport Seva નું PCC અલગ સેવા છે. તેની ફી ₹750 છે. Passport Seva Citizen Charter મુજબ PCC માટે 7 કામકાજના દિવસ સુધીનો સમય છે, પરંતુ પોલીસ ચકાસણીનો સમય તેમાં સામેલ નથી. સ્થાનિક પોલીસનું ચારિત્ર્ય/ચકાસણી પ્રમાણપત્ર આ PCC સમાન નથી.",
+      "total_fee_rs": 750,
+      "total_days": {
+        "min": 1,
+        "max": 7
+      },
+      "sources": [
+        {
+          "title": "Fee Payment - Passport Seva",
+          "url": "https://www.passportindia.gov.in/psp/FaqFeePayment",
+          "type": "official",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "Citizen's Charter July 2026 - Passport Seva",
+          "url": "https://www.passportindia.gov.in/AppOnlineProject/pdf/Citizen_Charter.pdf",
+          "type": "official",
+          "date": "2026-07"
+        }
+      ]
+    }
+  ],
+  "research_log": [
+    {
+      "date": "2026-12-12",
+      "batch": "UIDAI, ECI, NHA, Birth/Death registration, Passport Seva",
+      "result": "5 document workflows received current official-source updates. Existing unsupported assumptions identified for correction."
+    }
   ]
 }
