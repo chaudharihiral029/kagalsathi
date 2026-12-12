@@ -1,1 +1,60 @@
-{}
+{
+  "pcc": {
+    "sources": [
+      {
+        "title": "Passport Seva - Fee structure (PCC Rs.500)",
+        "url": "https://www.passportindia.gov.in/AppOnlineProject/onlineHtml/mobFeeDocument.html",
+        "type": "official",
+        "date": "2026-12-12"
+      },
+      {
+        "title": "Passport Seva - Fee payment FAQ (PCC Rs.500)",
+        "url": "https://portal2.passportindia.gov.in/AppOnlineProject/online/faqFeePayment",
+        "type": "official",
+        "date": "2026-12-12"
+      }
+    ]
+  },
+  "aadhaar-mobile": {
+    "sources": [
+      {
+        "title": "UIDAI - Aadhaar Enrolment and Update (fees: demographic Rs.75, free with biometric update)",
+        "url": "https://www.uidai.gov.in/images/Aadhaar_Enrolment__and__Update__-__English.pdf",
+        "type": "official",
+        "date": "2026-12-12"
+      }
+    ]
+  },
+  "ayushman": {
+    "sources": [
+      {
+        "title": "NHA - FAQs on benefits for senior citizens 70+ (no income limit, Rs.5 lakh, Aadhaar e-KYC)",
+        "url": "https://www.nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf",
+        "type": "official",
+        "date": "2026-12-12"
+      },
+      {
+        "title": "PIB - Ayushman Vay Vandana",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330009&lang=1&reg=6",
+        "type": "official",
+        "date": "2026-12-12"
+      }
+    ]
+  },
+  "late-reg": {
+    "sources": [
+      {
+        "title": "Gujarat Registration of Births and Deaths (Amendment) Rules, 2025 - dated 27-02-2025 (fees Rs.20/50/100, Form 14, permission rules)",
+        "url": "https://www.legitquest.com/act/gujarat-registration-of-births-and-deaths-amendment-rules-2025/10A33",
+        "type": "news",
+        "date": "2026-12-12"
+      },
+      {
+        "title": "DeshGujarat - Gujarat govt revises birth and death registration fees",
+        "url": "https://deshgujarat.com/2025/03/29/gujarat-govt-revises-birth-and-death-registration-fees",
+        "type": "news",
+        "date": "2025-03-29"
+      }
+    ]
+  }
+}
