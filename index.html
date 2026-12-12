@@ -3233,6 +3233,15 @@ button.jr-row:focus-visible .jr-txt{outline:3px solid var(--stamp);outline-offse
 .sec[data-view="branch"] .ans h4{margin:8px 0 2px;font-size:.95rem}
 .sec[data-view="branch"] .ans p{margin:0}
 .sec[data-view="branch"] .xl{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.sec[data-view="journey"] details.faq{border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:none!important}
+.sec[data-view="journey"] details.faq+details.faq{margin-top:8px}
+.sec[data-view="journey"] .ans h4{margin:8px 0 2px;font-size:.95rem}
+.sec[data-view="journey"] .ans p{margin:0}
+.sec[data-view="journey"] .xl{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.jr-note{display:block;margin-top:4px;color:var(--muted);font-size:.86rem;line-height:1.5}
+.jr-meta2{display:block;margin-top:4px;font-size:.8rem;font-weight:700;color:var(--stamp);line-height:1.5}
+.jr-tip{display:block;margin-top:4px;font-size:.84rem;line-height:1.5}
+.jr-more{display:flex;flex-direction:column}
 .sec[data-view="more"] .habits li{border:1px solid var(--line);border-left:4px solid var(--stamp);border-radius:12px}
 </style>
 <script id="ks-guide-js">
@@ -3620,10 +3629,22 @@ var BR=[{id:"ration",name:"રેશન કાર્ડ",en:"Ration card",re:/^r
   size:{"ration-ekyc":0,"ration-duplicate":0,"ration-add":1,"ration-del":1,"ration-fix":1,"ration-address":1,"ration-guardian":1,"ration-phh-aay":1,"ration":2,"ration-split":2}}];
 function brOf(id){for(var i=0;i<BR.length;i++)if(BR[i].re.test(id))return BR[i];return null}
 function brDocs(b){return (window.KS_DOCS||[]).filter(function(d){return b.re.test(d.id)})}
+var XD={};
+function papersOf(d){
+  var x=XD[d.id]||{},pn=x.paper_notes||[],a=(d.papers||[]).map(function(t,i){return {t:String(t),n:pn[i]||null}});
+  (x.papers_more||[]).forEach(function(p){a.push({t:(p.optional?"~":"")+p.name,n:p})});
+  return a;
+}
+function stepsOf(d){
+  var x=XD[d.id]||{};
+  if(x.steps_full&&x.steps_full.length)return x.steps_full.map(function(t){return typeof t==="string"?{t:t,n:null}:{t:t.title,n:t}});
+  var sn=x.step_notes||[];
+  return (d.steps||[]).map(function(t,i){return {t:String(t),n:sn[i]||null}});
+}
 function items(d){
   var c=ld(CK)[d.id]||[],s=ld(JK)[d.id]||[],o=[];
-  (d.papers||[]).forEach(function(p,i){var t=String(p);o.push({t:"p",i:i,txt:t.replace(/^~/,""),opt:t.charAt(0)==="~",done:!!c[i]})});
-  (d.steps||[]).forEach(function(x,i){o.push({t:"s",i:i,txt:x,done:!!s[i]})});
+  papersOf(d).forEach(function(p,i){o.push({t:"p",i:i,txt:p.t.replace(/^~/,""),opt:p.t.charAt(0)==="~",done:!!c[i],n:p.n})});
+  stepsOf(d).forEach(function(x,i){o.push({t:"s",i:i,txt:x.t,done:!!s[i],n:x.n})});
   return o;
 }
 function stat(d){
@@ -3673,16 +3694,54 @@ function renderHome(){
 }
 
 /* ===== જર્ની ===== */
+function noteHtml(n){
+  if(!n)return "";
+  var h="",m=[];
+  if(n.what||n.detail)h+='<span class="jr-note">'+esc(n.what||n.detail)+'</span>';
+  if(n.who)m.push("કોને મળવું: "+n.who);
+  if(n.where)m.push("ક્યાં: "+n.where);
+  if(n.days!=null&&n.days!=="")m.push("સમય: "+n.days);
+  if(n.fee_rs!=null&&n.fee_rs!=="")m.push("ફી: ₹ "+n.fee_rs);
+  if(m.length)h+='<span class="jr-meta2">'+m.map(esc).join(" · ")+'</span>';
+  if(n.tip)h+='<span class="jr-tip">💡 '+esc(n.tip)+'</span>';
+  return h;
+}
+function jDet(t,inner){return '<details class="faq xd"><summary>'+esc(t)+'</summary><div class="ans">'+inner+'</div></details>'}
+function jL(a){return '<ul class="xl">'+a.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul>'}
+function jP(t){return '<p>'+esc(t)+'</p>'}
+function moreHtml(d){
+  var e=(window.KS_EXTRA&&window.KS_EXTRA[d.id])||{},x=XD[d.id]||{},h="";
+  if(e.forms)h+=jDet("ક્યું ફોર્મ અને કેટલાનો સ્ટેમ્પ",e.forms.map(jP).join(""));
+  if(e.counter)h+=jDet("કચેરીમાં ક્યાં જવું",jP(e.counter));
+  if(e.chain){var c="";if(e.chain.need)c+='<h4>પહેલાં આ તૈયાર રાખો</h4>'+jL(e.chain.need);if(e.chain.next)c+='<h4>આ પછી આ કામ સરળ થશે</h4>'+jL(e.chain.next);h+=jDet("કયા ક્રમમાં કાગળ કઢાવવા",c)}
+  var rej=(e.rej||[]).concat(x.reject||[]);if(rej.length)h+=jDet("અરજી કેમ રદ થઈ શકે",jL(rej));
+  if(x.mistakes&&x.mistakes.length)h+=jDet("સામાન્ય ભૂલો",jL(x.mistakes));
+  if(x.problems&&x.problems.length)h+=jDet("સમસ્યા અને ઉકેલ",x.problems.map(function(p){return '<h4>'+esc(p.problem)+'</h4>'+jP(p.solution)}).join(""));
+  if(e.mis)h+=jDet("નામ કે જોડણી અલગ હોય તો",jP(e.mis));
+  if(e.rural)h+=jDet("ગામડું કે શહેર",jP(e.rural));
+  if(e.urgent)h+=jDet("જલદી જોઈએ તો",jP(e.urgent));
+  if(e.scam)h+=jDet("નકલી કાગળ અને એજન્ટથી બચો",jP(e.scam));
+  var fq=(e.faq||[]).concat(x.faq||[]);
+  if(fq.length)h+=jDet("લોકોના સવાલ",fq.map(function(f){return '<h4>'+esc(f[0])+'</h4>'+jP(f[1])}).join(""));
+  if(x.after)h+=jDet("કામ થયા પછી શું કરવું",jP(x.after));
+  if(x.validity)h+=jDet("કેટલો સમય માન્ય",jP(x.validity));
+  var src=(e.src||[]).map(String).concat((x.sources||[]).map(function(r){return typeof r==="string"?r:(r.title||"")+(r.url?": "+r.url:"")+(r.type==="ground"?" (જમીની માહિતી)":"")+(r.date?" ("+r.date+")":"")}));
+  if(src.length)h+=jDet("સત્તાવાર સ્ત્રોત",jL(src));
+  if(!h)return "";
+  return '<div class="jr-more"><h3 class="br-h">વધુ જાણો</h3>'+h+(!x.sources&&window.KS_XNOTE?'<p class="hint">'+esc(window.KS_XNOTE)+'</p>':'')+'</div>';
+}
 function renderJ(focusSel,pop){
   var host=$("#ks-journey");if(!host)return;
   var m=/[?&]d=([\w-]+)/.exec(location.hash),d=m&&byId(m[1]);cur=d;
   if(!d){host.innerHTML='<div class="jr-wrap"><p class="hint">કોઈ કાગળ મળ્યો નહીં. બીજું નામ લખી જુઓ.</p><a class="btn" href="#alldocs">બધા દસ્તાવેજ જુઓ</a></div>';return}
-  var it=items(d),st=stat(d),now=-1,n=0,zone="";
+  var X=XD[d.id]||{},it=items(d),st=stat(d),now=-1,n=0,zone="";
   for(var q=0;q<it.length;q++)if(!it[q].done&&!it[q].opt){now=q;break}
   var fee=d.feeText||(typeof d.fee==="number"?"₹ "+d.fee:"");
   var info=[["ક્યાં જવું",d.where],["ફી",fee],["સમય",d.time]].filter(function(x){return x[1]});
+  if(X.total_days&&(X.total_days.min!=null||X.total_days.max!=null)){var mn=X.total_days.min,mx=X.total_days.max;info.push(["કુલ સમય",(mn!=null&&mx!=null&&mn!==mx?mn+"–"+mx:(mn!=null?mn:mx))+" દિવસ"])}
+  if(X.total_fee_rs!=null)info.push(["કુલ ફી","₹ "+X.total_fee_rs]);
   var bk=brOf(d.id),h='<div class="jr-wrap">'+(bk?'<a class="jr-crumb" href="#branch?b='+bk.id+'">‹ '+esc(bk.name)+'ના બધા કામ</a>':'')+'<div class="jr-top"><span class="ks-pi">'+icon(d.id)+'</span><div><h2>'+esc(d.name)+'</h2><small>'+esc(d.en||"")+'</small></div></div>'
-   +'<div class="jr-prog" aria-live="polite"><div class="jr-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+st.p+'"><i style="width:'+st.p+'%"></i></div>'
+   +(X.intro?'<p class="hint">'+esc(X.intro)+'</p>':'')+'<div class="jr-prog" aria-live="polite"><div class="jr-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+st.p+'"><i style="width:'+st.p+'%"></i></div>'
    +'<div class="jr-meta"><b>'+st.p+'%</b><span>'+st.k+'/'+st.n+' <span>પૂરું થયું</span></span><span>⭐ '+st.x+' <span>અંક</span></span></div></div>'
    +'<details class="jr-info"><summary>ક્યાં જવું, ફી અને સમય</summary>'
    +info.map(function(r){return '<p><b>'+r[0]+'</b><br>'+esc(r[1])+'</p>'}).join("")+(d.tip?'<p>'+esc(d.tip)+'</p>':'')+'</details>'
@@ -3692,11 +3751,11 @@ function renderJ(focusSel,pop){
     if(z!==zone){zone=z;h+='<li class="jr-zone">'+z+'</li>'}
     n++;
     h+='<li class="jr-n '+(x.done?"done":(idx===now?"now":"todo"))+'"><button type="button" class="jr-row" data-t="'+x.t+'" data-i="'+x.i+'" aria-pressed="'+(x.done?"true":"false")+'">'
-      +'<span class="jr-dot">'+(x.done?"✓":n)+'</span><span class="jr-txt">'+(idx===now?'<small class="jr-now">હવે આ કરો</small>':'')+esc(x.txt)+(x.opt?' <em class="optpill">વૈકલ્પિક</em>':'')+'</span></button></li>';
+      +'<span class="jr-dot">'+(x.done?"✓":n)+'</span><span class="jr-txt">'+(idx===now?'<small class="jr-now">હવે આ કરો</small>':'')+esc(x.txt)+(x.opt?' <em class="optpill">વૈકલ્પિક</em>':'')+noteHtml(x.n)+'</span></button></li>';
   });
   var won=st.n>0&&st.k===st.n;
   h+='<li class="jr-n jr-trophy'+(won?' open':'')+'"><div class="jr-row"><span class="jr-dot">🏆</span><span class="jr-txt">'+(won?'અભિનંદન! તમારો કાગળ તૈયાર છે':'બધા પગલાં પૂરા કરો, પછી ઇનામ ખૂલશે')+'</span></div></li></ol>'
-   +'<div class="jr-act"><a class="btn ghost" href="#alldocs" data-full>પૂરી વિગત જુઓ</a><button class="btn ghost" type="button" data-reset>ફરી શરૂ કરો</button></div></div>';
+   +moreHtml(d)+'<div class="jr-act"><a class="btn ghost" href="#alldocs" data-full>પૂરી વિગત જુઓ</a><button class="btn ghost" type="button" data-reset>ફરી શરૂ કરો</button></div></div>';
   host.innerHTML=h;
   if(focusSel){var b=$(focusSel,host);if(b){try{b.focus({preventScroll:true})}catch(e){}if(pop)b.classList.add("pop")}}
 }
@@ -3725,7 +3784,7 @@ function onJ(e){
   if(e.target.closest&&e.target.closest("[data-reset]")&&cur){
     var hi=document.documentElement.lang==="hi";
     if(!window.confirm(hi?"इस कागज़ की सारी प्रगति मिटानी है?":"આ કાગળની બધી પ્રગતિ ભૂંસી નાખવી છે?"))return;
-    (cur.papers||[]).forEach(function(p,i){setPaper(cur,i,false)});
+    papersOf(cur).forEach(function(p,i){setPaper(cur,i,false)});
     var all=ld(JK);delete all[cur.id];sv(JK,all);
     renderJ();return;
   }
@@ -3803,6 +3862,21 @@ function route(){
     var m=$(".ks-more");if(m&&!m.hidden)m.click();
   }else renderHome();
 }
+function applyData(j){
+  XD=(j&&typeof j==="object")?j:{};
+  var vk=ld("ks-jver"),all=ld(JK),ch=false;
+  Object.keys(XD).forEach(function(id){
+    var x=XD[id];
+    if(x&&x.steps_full&&x.ver!=null&&vk[id]!==x.ver){delete all[id];vk[id]=x.ver;ch=true}
+  });
+  if(ch){sv(JK,all);sv("ks-jver",vk)}
+}
+function loadData(){
+  if(!window.fetch)return;
+  fetch("data/docs-extra.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j)return;applyData(j);renderHome();route();
+  }).catch(function(){});
+}
 function go(){
   var se=$("#search");
   addStart();addTile();
@@ -3815,7 +3889,7 @@ function go(){
   }
   var host=$("#ks-journey");if(host)host.addEventListener("click",onJ);
   window.addEventListener("hashchange",route);
-  renderHome();route();
+  renderHome();route();loadData();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(go,120)});else setTimeout(go,120);
 })();
