@@ -5,8 +5,8 @@
 > ⚠️ This is **not** an official government app or website. It is a guide only.
 > Always confirm documents and fees at the Talati / Mamlatdar / concerned office.
 
-- Live site: https://[TODO-your-domain]/
-- Contact: [TODO-contact-email]
+- Live site: https://kagalsathi.online/
+- Contact: kagalsathionline@gmail.com
 
 ## Structure
 Single static page: `index.html` (HTML + CSS + JS in one file). No build step.
@@ -19,4 +19,4 @@ Some fees and form numbers come from research notes and are marked unverified in
 Please verify before relying on them.
 
 ## Rights
-© 2026 [TODO-owner-name]. All Rights Reserved.
+© 2026 Hiral Chaudhari. All Rights Reserved.
