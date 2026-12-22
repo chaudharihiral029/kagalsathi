@@ -593,6 +593,11 @@ footer { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
   var DOCS = [
     {
       id: "aadhaar", name: "આધાર કાર્ડ અપડેટ", en: "Aadhaar update",
+      where: "નજીકનું આધાર સેવા કેન્દ્ર કે આધાર નોંધણી કેન્દ્ર. એપોઇન્ટમેન્ટ: bookappointment.uidai.gov.in. સરનામાના કે ઓળખના પુરાવા myAadhaar પોર્ટલ પર ઓનલાઇન પણ અપલોડ થાય.",
+      steps: ["શું સુધારવું છે તે નક્કી કરો અને નીચેથી તે વિભાગના કાગળ ભેગા કરો.", "bookappointment.uidai.gov.in પર એપોઇન્ટમેન્ટ લો (મફત).", "અસલ કાગળ લઈ કેન્દ્ર પર જાઓ અને સુધારો કરાવો.", "ફી ભરી URN નંબરવાળી રસીદ સાચવો.", "myaadhaar.uidai.gov.in પર સ્ટેટસ તપાસો. મંજૂર થાય પછી નવું આધાર ડાઉનલોડ કરો."],
+      fee: 75, feeMax: 125, feeText: "વિગત સુધારો ₹75, બાયોમેટ્રિક ₹125",
+      time: "મોટા ભાગની અરજી 30 દિવસમાં; વધુમાં વધુ 90 દિવસ",
+      tip: "બાળકોના ફરજિયાત બાયોમેટ્રિક અપડેટમાં ઉંમર મુજબ ફી માફ છે. myAadhaar પોર્ટલ પર ઓળખ અને સરનામાના પુરાવા અપલોડ કરવા 14-06-2027 સુધી મફત છે. 90 દિવસથી વધુ થાય તો 1947 પર ફોન કરો.",
       sections: [
         {
           id: "a1",
@@ -637,19 +642,15 @@ footer { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
     },
     {
       id: "passport", name: "પાસપોર્ટ", en: "Passport",
+      where: "પહેલાં ઓનલાઇન: passportindia.gov.in કે mPassport Seva એપ. પછી એપોઇન્ટમેન્ટ મુજબ પાસપોર્ટ સેવા કેન્દ્ર (PSK) કે પોસ્ટ ઓફિસ PSK.",
+      steps: ["passportindia.gov.in પર રજિસ્ટ્રેશન કરી લૉગિન કરો.", "નવા પાસપોર્ટ કે રી-ઇશ્યૂનું ફોર્મ ભરો.", "ઓનલાઇન ફી ભરી એપોઇન્ટમેન્ટ લો.", "મૂળ કાગળ અને પોતાની સહીવાળી ઝેરોક્ષ લઈ કેન્દ્ર પર જાઓ. ત્યાં ફોટો અને ફિંગરપ્રિન્ટ લેવાશે.", "પોલીસ વેરિફિકેશન થાય ત્યારે સહકાર આપો. પાસપોર્ટ પોસ્ટથી આવશે."],
+      fee: 2500, feeMax: 6000, feeText: "18+ સામાન્ય: 36 પાનાં ₹2,500, 60 પાનાં ₹3,500. તત્કાલ માટે ₹2,500 વધારાના.",
+      time: "કેન્દ્ર પર લગભગ 2–3 કલાક. પાસપોર્ટ મળવાનો સમય પોલીસ વેરિફિકેશન મુજબ બદલાય.",
+      tip: "પોલીસ વેરિફિકેશન અંગે અંતિમ નિર્ણય પાસપોર્ટ ઓફિસનો. ફી ફક્ત સત્તાવાર પોર્ટલ પર જ ભરો.",
       sections: [
         {
-          id: "b0",
-          open: true,
-          title: "B0. સામાન્ય માહિતી",
-          groups: [{ items: [
-            "ફી (18+ સામાન્ય): 36 પાનાં ₹2,500, 60 પાનાં ₹3,500. તત્કાલ માટે ₹2,500 વધારાના.",
-            "પાસપોર્ટ સેવા કેન્દ્ર પર મૂળ દસ્તાવેજો અને પોતાની સહીવાળી ઝેરોક્ષ લઈ જવી.",
-            "પોલીસ વેરિફિકેશન અંગે અંતિમ નિર્ણય પાસપોર્ટ ઓફિસનો."
-          ] }]
-        },
-        {
           id: "b1",
+          open: true,
           title: "B1. પુખ્ત વયના",
           groups: [
             {
@@ -1728,6 +1729,9 @@ footer { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
         if (sec.note) L.push(sec.note);
         L.push("");
       });
+      L.push("ક્યાં જવું: " + d.where, "", "*પગલાં:*");
+      d.steps.forEach(function (s, i) { L.push((i + 1) + ". " + s); });
+      L.push("", "સત્તાવાર ફી: " + feeTextOf(d), "સમય: " + d.time, "");
       if (d.footNote) L.push(d.footNote);
       return L.join("\n");
     }
@@ -1756,7 +1760,9 @@ footer { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
         return h;
       }).join("");
       var fn = d.footNote ? '<div class="note">' + esc(d.footNote) + "<br>તારીખ: " + gDate(new Date()) + "</div>" : "";
-      return printPage(d.name + " - ચેકલિસ્ટ", "<h1>" + esc(d.name) + "</h1>" + blocks + fn);
+      var extra = "<h2>પગલાં</h2><ol>" + d.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" +
+        "<p>સત્તાવાર ફી: " + esc(feeTextOf(d)) + "<br>સમય: " + esc(d.time) + "</p>";
+      return printPage(d.name + " - ચેકલિસ્ટ", "<h1>" + esc(d.name) + "</h1><p>ક્યાં જવું: " + esc(d.where) + "</p>" + blocks + extra + fn);
     }
     var done = saved[d.id] || [];
     var inner = "<h1>" + esc(d.name) + "</h1><p>ક્યાં જવું: " + esc(d.where) + "</p>" +
@@ -1940,22 +1946,10 @@ footer { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
     var th = THEME[d.id] || [220, "60%"];
     art.style.setProperty("--h", th[0]);
     art.style.setProperty("--s", th[1]);
-    var bodyContent = d.sections
-      ? '<div class="jr-sublist" data-sublist></div>' + footNoteHtml(d.footNote)
-      : ('<div class="block"><h3>ક્યાં જવું</h3><p class="where">' + esc(d.where) + '</p></div>' +
-        '<div class="block"><h3>સાથે લઈ જવાના કાગળ</h3>' +
-          '<p class="badge-legend"><em class="mandpill">જરૂરી</em> બધા માટે &nbsp; <em class="optpill">વૈકલ્પિક / કેસ મુજબ</em> ફક્ત તમારા કેસમાં હોય તો</p>' +
-          '<div class="progress"><div class="bar"><i data-bar></i></div><span class="count" data-count></span></div>' +
-          '<ul class="checks">' +
-          d.papers.map(function (p, i) {
-            return '<li><label><input type="checkbox" data-i="' + i + '"' + (done[i] ? " checked" : "") + '><span>' + esc(pt(p)) + (opt(p) ? ' <em class="optpill">વૈકલ્પિક / કેસ મુજબ</em>' : ' <em class="mandpill">જરૂરી</em>') + '</span></label>' + missHtml(d.id, i, pt(p)) + '</li>';
-          }).join("") +
-          '</ul>' +
-        '</div>' +
-        '<div class="block"><h3>પગલાં</h3><ol class="steps">' +
-          d.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") +
-        '</ol></div>' + extraHtml(d.id) +
-        '<div class="facts">' +
+    var whereHtml = '<div class="block"><h3>ક્યાં જવું</h3><p class="where">' + esc(d.where) + '</p></div>';
+    var stepsHtml = '<div class="block"><h3>પગલાં</h3><ol class="steps">' +
+      d.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + '</ol></div>';
+    var endHtml = '<div class="facts">' +
           '<div class="fact"><span class="k">સત્તાવાર ફી</span><span class="v' + (d.feeText ? ' small' : '') + '">' + esc(feeTextOf(d)) + '</span></div>' +
           '<div class="fact"><span class="k">કેટલો સમય</span><span class="v small">' + esc(d.time) + '</span></div>' +
         '</div>' +
@@ -1966,7 +1960,22 @@ footer { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
           '<input id="agent-' + d.id + '" type="number" inputmode="numeric" min="0" placeholder="₹ રકમ લખો">' +
           '<div class="result" data-result aria-live="polite"></div>' +
         '</div>' +
-        '<p class="tip">' + esc(d.tip) + '</p>');
+      '<p class="tip">' + esc(d.tip) + '</p>';
+    var bodyContent = d.sections
+      ? whereHtml + '<div class="block"><h3>સાથે લઈ જવાના કાગળ</h3><div class="jr-sublist" data-sublist></div></div>' +
+        stepsHtml + endHtml + footNoteHtml(d.footNote)
+      : (whereHtml +
+        '<div class="block"><h3>સાથે લઈ જવાના કાગળ</h3>' +
+          '<p class="badge-legend"><em class="mandpill">જરૂરી</em> બધા માટે &nbsp; <em class="optpill">વૈકલ્પિક / કેસ મુજબ</em> ફક્ત તમારા કેસમાં હોય તો</p>' +
+          '<div class="progress"><div class="bar"><i data-bar></i></div><span class="count" data-count></span></div>' +
+          '<ul class="checks">' +
+          d.papers.map(function (p, i) {
+            return '<li><label><input type="checkbox" data-i="' + i + '"' + (done[i] ? " checked" : "") + '><span>' + esc(pt(p)) + (opt(p) ? ' <em class="optpill">વૈકલ્પિક / કેસ મુજબ</em>' : ' <em class="mandpill">જરૂરી</em>') + '</span></label>' + missHtml(d.id, i, pt(p)) + '</li>';
+          }).join("") +
+          '</ul>' +
+        '</div>' +
+        stepsHtml + extraHtml(d.id) +
+        endHtml);
     art.innerHTML =
       '<button class="doc-head" type="button" aria-expanded="false" aria-controls="p-' + d.id + '">' +
         '<span class="doc-left"><span class="ico">' + iconSvg(d.id) + '</span><span class="doc-title"><span class="doc-name">' + esc(d.name) + '</span><span class="doc-en">' + esc(d.en) + '</span>' + tierHtml(d.id) + '</span></span>' +
@@ -2089,11 +2098,11 @@ footer { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
       }
       var ss = window.speechSynthesis;
       if (ss.speaking) { ss.cancel(); speakBtn.textContent = "સાંભળો"; return; }
-      var text = d.sections ? (d.name + ". " + d.sections.map(function (sec) {
+      var text = d.sections ? (d.name + ". ક્યાં જવું: " + d.where + ". " + d.sections.map(function (sec) {
         return sec.title + ". " + sec.groups.map(function (grp) {
           return (grp.heading ? grp.heading + " " : "") + grp.items.join(", ");
         }).join(" ") + (sec.note ? " " + sec.note : "");
-      }).join(" ")) : (d.name + ". ક્યાં જવું: " + d.where + ". જરૂરી કાગળ: " + d.papers.map(pt).join(", ") + ". પગલાં: " +
+      }).join(" ") + " પગલાં: " + d.steps.join(" ")) : (d.name + ". ક્યાં જવું: " + d.where + ". જરૂરી કાગળ: " + d.papers.map(pt).join(", ") + ". પગલાં: " +
         d.steps.map(function (s, i) { return (i + 1) + ". " + s; }).join(" "));
       var u = new SpeechSynthesisUtterance(text);
       u.lang = "gu-IN";
