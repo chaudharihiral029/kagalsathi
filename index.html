@@ -3850,4 +3850,21 @@ section[data-view^="fg-"] .fg-sheet h3:first-child{margin-top:0}
   }
 })();
 </script>
+<!-- ks-docs-only: હાલ ફક્ત દસ્તાવેજ ચેકલિસ્ટ. આખું પાછું લાવવા આ style અને script કાઢી નાખો. -->
+<style id="ks-docs-only">
+.tabbar,[data-view]:not([data-view="home"]),section[data-view="home"][aria-label="વિભાગ"],section[aria-labelledby="h-habits"]{display:none!important}
+header[data-view="home"],section[aria-labelledby="h-docs"]{display:flex!important}
+.ks-back{display:none!important}
+main.wrap{padding-bottom:24px!important}
+</style>
+<script id="ks-docs-only-js">
+(function(){
+  function home(){
+    var h=location.hash.replace("#","");
+    if(h&&h!=="home"){history.replaceState(null,"",location.pathname+location.search+"#home");window.dispatchEvent(new Event("hashchange"))}
+  }
+  window.addEventListener("hashchange",home);
+  window.addEventListener("load",home);
+})();
+</script>
 </body></html>
