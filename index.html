@@ -1862,9 +1862,46 @@ footer { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
   })();
 
   // Feedback
+  function browserDownloadCap() {
+    if (typeof Blob === "undefined" || typeof URL === "undefined" || !URL.createObjectURL) return null;
+    var a = document.createElement("a");
+    if (!("download" in a)) return null;
+    return {
+      save: function (opts) {
+        return new Promise(function (resolve, reject) {
+          try {
+            var blob = new Blob([opts && opts.data != null ? opts.data : ""], { type: "text/html;charset=utf-8" });
+            var url = URL.createObjectURL(blob);
+            var link = document.createElement("a");
+            link.href = url;
+            link.download = (opts && opts.filename) || "kagalsathi.html";
+            link.style.display = "none";
+            document.body.appendChild(link);
+            link.click();
+            setTimeout(function () {
+              if (link.parentNode) link.parentNode.removeChild(link);
+              URL.revokeObjectURL(url);
+            }, 1000);
+            resolve();
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+    };
+  }
   function useCap(name) {
-    try { return window.claude && window.claude.use ? window.claude.use(name) : Promise.resolve(null); }
-    catch (e) { return Promise.resolve(null); }
+    var p;
+    try { p = window.claude && window.claude.use ? window.claude.use(name) : Promise.resolve(null); }
+    catch (e) { p = Promise.resolve(null); }
+    if (name === "downloads") {
+      return Promise.resolve(p).then(function (c) {
+        return c || browserDownloadCap();
+      }, function () {
+        return browserDownloadCap();
+      });
+    }
+    return p;
   }
   document.querySelectorAll("[data-go-view]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -3848,6 +3885,108 @@ section[data-view^="fg-"] .fg-sheet h3:first-child{margin-top:0}
     b.addEventListener("click",function(){location.reload()});
     d.appendChild(t);d.appendChild(b);document.body.appendChild(d);
   }
+})();
+</script>
+<!-- ks-docs-only -->
+<style id="ks-docs-only">
+[data-view="calendar"],[data-view="services"],[data-view="faq"],[data-view="farmer"],[data-view="mahila"],[data-view="vidyarthi"],[data-view="bharti"],[data-view="vibhag"],
+section[data-view="home"][aria-label="વિભાગ"],section[aria-labelledby="h-habits"],
+.tab[data-go="vibhag"],.tab[data-go="services"],#shareapp,.menu-row[data-go-view="faq"],
+section[data-view="about"] ul.plain li:nth-child(4){display:none!important}
+.tabbar .in{grid-template-columns:repeat(4,1fr)!important}
+
+/* Home: ફક્ત પસંદ કરેલા દસ્તાવેજ */
+body.ks-idle section[aria-labelledby="h-docs"] :is(.seg,.ks-state,.ks-grp,.ks-more,.ks-soon,#catnote,#docs-empty){display:none!important}
+body.ks-idle #docs .doc:not(.ks-sel){display:none!important}
+body.ks-idle #docs .doc.ks-sel{display:block!important}
+body.ks-search #docs .doc.ks-late:not([hidden]){display:block!important}
+#ks-empty,#ks-ad{display:none}
+body.ks-idle #ks-empty.show{display:block}
+body:not(.ks-all) #ks-ad{display:block}
+#ks-ad{margin-top:16px;padding:14px;border:1.5px dashed var(--edge);border-radius:6px;text-align:center}
+.ks-remove{margin:12px 0 0}
+body.ks-all .ks-remove{display:none}
+</style>
+<script id="ks-docs-only-js">
+(function(){
+  var KEEP=/^(home|all|forms|fg-[a-z-]+|more|feedback|about|contact)?$/, SEL="ks-selected";
+  function load(){try{return JSON.parse(localStorage.getItem(SEL))||[]}catch(e){return[]}}
+  var sel=load();
+  function save(){try{localStorage.setItem(SEL,JSON.stringify(sel))}catch(e){}}
+
+  function start(){
+    var docs=document.getElementById("docs"), search=document.getElementById("search"),
+        title=document.getElementById("h-docs"), nav=document.querySelector(".tabbar .in"),
+        homeTab=document.querySelector('.tab[data-go="home"]');
+    var oldTitle=title.textContent;
+
+    var empty=document.createElement("p");
+    empty.id="ks-empty";empty.className="hint";
+    empty.textContent="ઉપર શોધો અથવા નીચે “બધા દસ્તાવેજ” દબાવીને તમારો દસ્તાવેજ પસંદ કરો.";
+    docs.parentNode.insertBefore(empty,docs);
+
+    var ad=document.createElement("div");
+    ad.id="ks-ad";
+    ad.innerHTML="<small>જાહેરાત</small><p>અહીં તમારી જાહેરાત મૂકો</p>";
+    docs.parentNode.insertBefore(ad,docs.nextSibling);
+
+    var tab=document.createElement("a");
+    tab.className="tab";tab.href="#all";
+    tab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>બધા દસ્તાવેજ</span>';
+    nav.insertBefore(tab,homeTab.nextSibling);
+
+    function sync(){
+      var h=location.hash.replace("#","");
+      if(!KEEP.test(h)){location.hash="home";return}
+      var all=h==="all", home=h===""||h==="home", q=search.value.trim();
+      document.body.classList.toggle("ks-all",all);
+      document.body.classList.toggle("ks-idle",home&&!q);
+      document.body.classList.toggle("ks-search",home&&!!q);
+      title.textContent=all?"બધા દસ્તાવેજ":(q?oldTitle:"મારા દસ્તાવેજ");
+      docs.querySelectorAll(".doc").forEach(function(d){
+        d.classList.toggle("ks-sel",sel.indexOf(d.dataset.id)>-1);
+      });
+      empty.classList.toggle("show",!sel.length);
+      if(all){tab.setAttribute("aria-current","page");homeTab.removeAttribute("aria-current")}
+      else tab.removeAttribute("aria-current");
+    }
+
+    docs.addEventListener("click",function(e){
+      var head=e.target.closest(".doc-head");
+      if(!head)return;
+      var card=head.closest(".doc");
+      setTimeout(function(){
+        if(head.getAttribute("aria-expanded")!=="true")return;
+        var id=card.dataset.id;
+        sel=[id].concat(sel.filter(function(x){return x!==id}));save();
+        if(!card.querySelector(".ks-remove")){
+          var b=document.createElement("button");
+          b.type="button";b.className="btn ghost ks-remove";b.textContent="હોમ પરથી હટાવો";
+          b.onclick=function(){sel=sel.filter(function(x){return x!==id});save();sync()};
+          (card.querySelector(".doc-body")||card).appendChild(b);
+        }
+        var jump=document.body.classList.contains("ks-all")||search.value.trim();
+        if(jump){search.value="";search.dispatchEvent(new Event("input",{bubbles:true}));location.hash="home"}
+        sync();
+        if(jump)setTimeout(function(){card.scrollIntoView({block:"start"})},100);
+      },0);
+    });
+
+    // અગાઉ પસંદ કરેલા કાર્ડમાં "હટાવો" button ઉમેરો
+    sel.forEach(function(id){
+      var card=docs.querySelector('.doc[data-id="'+id+'"]');
+      if(!card)return;
+      var b=document.createElement("button");
+      b.type="button";b.className="btn ghost ks-remove";b.textContent="હોમ પરથી હટાવો";
+      b.onclick=function(){sel=sel.filter(function(x){return x!==id});save();sync()};
+      (card.querySelector(".doc-body")||card).appendChild(b);
+    });
+
+    search.addEventListener("input",sync);
+    window.addEventListener("hashchange",sync);
+    sync();
+  }
+  window.addEventListener("load",function(){setTimeout(start,100)});
 })();
 </script>
 </body></html>
