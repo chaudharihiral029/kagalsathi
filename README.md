@@ -9,7 +9,11 @@
 - Contact: kagalsathionline@gmail.com
 
 ## Structure
-Single static page: `index.html` (HTML + CSS + JS in one file). No build step.
+Static site, no build step.
+
+- `index.html`: the main app (HTML, CSS and JS in one file)
+- `*-guide.html`, `electricity-notice.html`: separate guide pages
+- `sw.js`: offline cache. Bump `VERSION` on every update.
 
 ## Deploy (GitHub Pages)
 Settings → Pages → Deploy from a branch → `main` / `/ (root)`.

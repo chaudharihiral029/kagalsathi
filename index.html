@@ -2,6 +2,12 @@
 <meta name="keywords" content="કાગળસાથી, Kagalsathi, સરળ સેવા ગુજરાત, ગુજરાત સરકારી દાખલા, 7/12 8-અ ઉતારો, આવકનો દાખલો ગુજરાત, જાતિનો દાખલો, NCL EWS ગુજરાત, રેશન કાર્ડ ગુજરાત, આયુષ્માન કાર્ડ, જન્મ મરણ લગ્ન દાખલો e-Olakh, ગ્રામ પંચાયત VCE, AnyRoR iORA, Digital Gujarat, OJAS Maru Gujarat bharti, Saral Seva Gujarat" />
 <title>કાગળસાથી</title>
 <link rel="canonical" href="https://kagalsathi.online/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kagalsathi.online/">
+<meta property="og:title" content="કાગળસાથી — સરકારી કાગળ, સરળ ગુજરાતીમાં">
+<meta property="og:description" content="કયા કાગળ જોઈએ, ક્યાં જવું અને શું ધ્યાન રાખવું. આ સરકારી વેબસાઇટ નથી.">
+<meta property="og:image" content="https://kagalsathi.online/icons/icon-512.png">
+<meta property="og:locale" content="gu_IN">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4214,17 +4220,16 @@ body.ks-idle section[aria-labelledby="h-docs"] :is(.seg,.ks-state,.ks-grp,.ks-mo
 body.ks-idle #docs .doc:not(.ks-sel){display:none!important}
 body.ks-idle #docs .doc.ks-sel{display:block!important}
 body.ks-search #docs .doc.ks-late:not([hidden]){display:block!important}
-#ks-empty,#ks-ad{display:none}
+#ks-empty{display:none}
 body.ks-idle #ks-empty.show{display:block}
-body:not(.ks-all) #ks-ad{display:block}
-#ks-ad{margin-top:16px;padding:14px;border:1.5px dashed var(--edge);border-radius:6px;text-align:center}
 .ks-remove{margin:12px 0 0}
 body.ks-all .ks-remove{display:none}
 </style>
 <script id="ks-docs-only-js">
 (function(){
   var KEEP=/^(home|all|forms|fg-[a-z-]+|more|feedback|about|contact)?$/, SEL="ks-selected";
-  function load(){try{var a=JSON.parse(localStorage.getItem(SEL))||[];var out=[];a.forEach(function(x){var id=(x==="aadhaar-mobile"||x==="aadhaar-address")?"aadhaar":x;if(out.indexOf(id)<0)out.push(id)});return out}catch(e){return[]}}
+  var START=["aadhaar","ration","income","caste","land","ayushman"];
+  function load(){try{var a=JSON.parse(localStorage.getItem(SEL))||START;var out=[];a.forEach(function(x){var id=(x==="aadhaar-mobile"||x==="aadhaar-address")?"aadhaar":x;if(out.indexOf(id)<0)out.push(id)});return out}catch(e){return START.slice()}}
   var sel=load();
   function save(){try{localStorage.setItem(SEL,JSON.stringify(sel))}catch(e){}}
 
@@ -4239,10 +4244,6 @@ body.ks-all .ks-remove{display:none}
     empty.textContent="ઉપર શોધો અથવા નીચે “બધા દસ્તાવેજ” દબાવીને તમારો દસ્તાવેજ પસંદ કરો.";
     docs.parentNode.insertBefore(empty,docs);
 
-    var ad=document.createElement("div");
-    ad.id="ks-ad";
-    ad.innerHTML="<small>જાહેરાત</small><p>અહીં તમારી જાહેરાત મૂકો</p>";
-    docs.parentNode.insertBefore(ad,docs.nextSibling);
 
     var tab=document.createElement("a");
     tab.className="tab";tab.href="#all";
