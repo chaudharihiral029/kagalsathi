@@ -437,12 +437,9 @@
       "રેશન કાર્ડ માર્ગદર્શન (કાગળસાથી):",
       "કામ: " + svc.label + " (" + svc.form + ")",
       "ફી/સમય: " + svc.fee + " | " + svc.time,
-      missing.length ? "બાકી કાગળો:
-- " + missing.join("
-- ") : "બધા મુખ્ય કાગળો તૈયાર છે.",
+      missing.length ? "બાકી કાગળો:\n- " + missing.join("\n- ") : "બધા મુખ્ય કાગળો તૈયાર છે.",
       "માહિતી: https://kagalsathi.online/ration-guide.html"
-    ].join("
-");
+    ].join("\n");
 
     const row = el("div", { class: "share-row" });
     const wa = el("a", {
