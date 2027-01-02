@@ -76,11 +76,12 @@ stage.appendChild(el("h3","","સમયમર્યાદા – નિયમમ
 stage.appendChild(el("h3","","જો અરજી નકારી કાઢે"));stage.appendChild(el("p","","નકારવાનો લેખિત હુકમ અને કારણોની નકલ મેળવો. નિયમ 7 મુજબ હુકમની તારીખથી 30 દિવસમાં સંબંધિત Appellate Authority સમક્ષ અપીલ કરવાની જોગવાઈ છે. અપીલ અધિકારી અને સરનામું હુકમમાં ચકાસો."));
 }
 if(step===stages.length-1){
+function label(k){var t="પસંદ નથી";stages.forEach(function(x){if(x.key===k)x.opts.forEach(function(o){if(o[0]===answers[k])t=o[1]})});return t}
 if(answers.validity==="yes"){
 addList("Validity Certificate માટે અલગ તૈયારી (Rule 10)",["મૂળ ST Certificate અને તેની પ્રમાણિત નકલ","Form E સોગંદનામું","તલાટી દ્વારા પ્રમાણિત પેઢીનામું – પરદાદાથી શરૂ થતું","અરજદારનું LC, શાળા પ્રવેશ રજીસ્ટરનો ઉતારો અને જન્મ રજીસ્ટરનો ઉતારો","પિતાના જન્મ રજીસ્ટર, LC, શાળા પ્રવેશ નોંધ અને ST Certificate – જે લાગુ પડે","પિતા સરકારી સેવામાં હોય તો ST નોંધવાળા સર્વિસ બુકના પાનાં","પિતૃ પક્ષના વડીલ સગાના સંબંધિત પુરાવા, જો પિતા અભણ હોય અથવા લાગુ પડે","7/12, વેચાણ દસ્તાવેજ, ગામ નમૂના નં. 6, 73A/73AA નોંધ તથા જૂના કાયમી રહેઠાણના પુરાવા – લાગુ પડે તેમ"],false);
 stage.appendChild(el("p","notice","Validity Certificate માટે Form D દ્વારા સંબંધિત Scrutiny Committee સમક્ષ અલગ અરજી થાય છે. Committee વધારાના દસ્તાવેજો માંગી શકે છે અને જરૂર પડે તો તપાસ થઈ શકે છે."));
 }else{stage.appendChild(el("p","result","તમે હાલ મૂળ ST Certificateની પ્રક્રિયા સુધીની માર્ગદર્શિકા પસંદ કરી છે. જો પ્રવેશ, નોકરી અથવા ચૂંટણી માટે Validity Certificate જરૂરી હોવાનું કહેવામાં આવે, તો સંબંધિત સંસ્થા અને Scrutiny Committee પાસે લેખિત ખાતરી કરો."))}
-stage.appendChild(el("h3","","તમારી પસંદગીનો સાર"));stage.appendChild(el("p","", "વિસ્તાર: "+(answers.area||"પસંદ નથી")+" · જૂનો પુરાવો: "+(answers.evidence||"પસંદ નથી")));
+stage.appendChild(el("h3","","તમારી પસંદગીનો સાર"));stage.appendChild(el("p","", "વિસ્તાર: "+label("area")+" · જૂનો પુરાવો: "+label("evidence")));
 }
 }
 next.addEventListener("click",function(){if(step===stages.length-1){step=0;answers={route:"",evidence:"",validity:""};done={}}else step++;render()});

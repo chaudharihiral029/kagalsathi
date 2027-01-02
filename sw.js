@@ -1,5 +1,5 @@
 // Simple offline cache. Bump VERSION on every update so phones fetch the new files.
-const VERSION = "kagalsathi-v20.1";
+const VERSION = "kagalsathi-v20.2";
 const FILES = [
   "./",
   "./index.html",
